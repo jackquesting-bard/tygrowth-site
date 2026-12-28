@@ -14,6 +14,11 @@ function resolveSiteUrl(): string {
 
 export const SITE_URL = resolveSiteUrl();
 
+// Website prices, in US dollars. The service page, llms.txt, the agent API and
+// the structured data all read these, so change them here only.
+export const websitePricing = { build: 1500, pages: 5, extraPage: 200, upkeepMonthly: 200 } as const;
+export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+
 export const business = {
   name: "TY Growth",
   url: SITE_URL,
@@ -21,7 +26,7 @@ export const business = {
   email: "jack@tygrowth.com",
   location: "Celebration, FL (works remote)",
   oneLiner:
-    "Marketing partner for founder-led B2B firms that grow on referrals and have nobody focused on marketing. Finds their best-fit clients, keeps them in front of those buyers, builds the decks and one-pagers that close work, and keeps referral relationships warm. Specialties in agency ops, CRM and automation (GoHighLevel), and AI agents.",
+    "Marketing partner for founder-led B2B firms that grow on referrals and have nobody focused on marketing. Finds their best-fit clients, keeps them in front of those buyers, builds the decks and one-pagers that close work, and keeps referral relationships warm. Specialties in agency ops, CRM and automation (GoHighLevel), website design and upkeep, and AI agents.",
   whoItsFor:
     "Owners and partners of B2B service firms (consultancies, accounting and finance firms, software and tech partners, agencies), roughly 5 to 50 people, growing on referrals, with nobody focused on marketing, who would rather have someone think alongside them than someone to manage.",
   notFor: [
@@ -78,6 +83,23 @@ export const business = {
       ],
       pricing: "Fixed price per build phase, scoped after mapping current tools. Ongoing support is a flat monthly rate.",
       url: `${SITE_URL}/services/crm-automation`,
+    },
+    {
+      id: "website-design",
+      name: "Website Design & Upkeep",
+      description:
+        "Designs and builds small business and B2B firm websites. The client gets three different designs of their home page, picks one, and gets unlimited revisions to the base site until they approve it for launch. Optional monthly upkeep covers new promotions, images, offers and text after launch.",
+      includes: [
+        `Website of up to ${websitePricing.pages} pages`,
+        "Three home page designs to pick from",
+        "Unlimited revisions to the base site until launch",
+        "Works on phones and desktops",
+        "Search setup: page titles, descriptions, sitemap and share images",
+        "A plain-text business summary AI assistants can read",
+        "Optional upkeep: one update request every two weeks, month to month",
+      ],
+      pricing: `${usd(websitePricing.build)} flat for a site of up to ${websitePricing.pages} pages. Extra pages are ${usd(websitePricing.extraPage)} each. Optional upkeep is ${usd(websitePricing.upkeepMonthly)}/month, month to month, for one update request every two weeks. Domain, hosting and paid software are separate.`,
+      url: `${SITE_URL}/services/website-design`,
     },
     {
       id: "personal-agent",

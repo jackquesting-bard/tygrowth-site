@@ -78,3 +78,26 @@ export function NotesArt({ notes }: { notes: { title: string; example: string }[
     </div>
   );
 }
+
+/** Website Design: three designs of the same page, with one picked. */
+export function SitesArt({ options }: { options: string[] }) {
+  return (
+    <div aria-hidden="true" className="art">
+      <div className="art-sites">
+        {options.map((o, i) => (
+          <div key={o} className="art-site stock">
+            <p className="art-small">{o}</p>
+            <span className="art-site-page">
+              <b />
+              <b />
+              <i />
+              <i />
+              <em />
+            </span>
+            {i === options.length - 1 && <SproutMark />}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

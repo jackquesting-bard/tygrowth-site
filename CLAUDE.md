@@ -23,3 +23,4 @@ Next.js 15 (App Router), React 19, Tailwind CSS v4, TypeScript. Package manager:
 ## Design versions
 
 Version B (`design/hallmark`) was chosen and now covers the home and service pages. The other versions stay on their branches for reference: `design/unslop` (C, introduction cards) and `design/canvas` (D, night map).
+- Website Design prices live in `websitePricing` in `lib/agent/config.ts`. The service page, llms.txt, the agent API and the structured data all read them.

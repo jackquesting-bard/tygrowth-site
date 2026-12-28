@@ -46,6 +46,7 @@ Rules: ${agentPolicy.rules.join(" ")}
 - [B2B Marketing Partner](${SITE_URL}/services/b2b-marketing-partner)
 - [Agency Ops](${SITE_URL}/services/agency-ops)
 - [CRM & Automation](${SITE_URL}/services/crm-automation)
+- [Website Design & Upkeep](${SITE_URL}/services/website-design)
 - [Personal AI agent](${SITE_URL}/agent-ready)
 `;
   return new Response(body, { headers: { "Content-Type": "text/markdown; charset=utf-8" } });

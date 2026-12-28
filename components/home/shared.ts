@@ -23,6 +23,11 @@ export const SERVICES = [
     blurb: "GoHighLevel, workflows and the technical setup behind your marketing.",
   },
   {
+    href: "/services/website-design",
+    label: "Website Design",
+    blurb: "Three designs to pick from, revised until you’re happy, then kept current.",
+  },
+  {
     href: "/agent-ready",
     label: "AI Agents",
     blurb: "Business and marketing ops handled by your own AI agent.",

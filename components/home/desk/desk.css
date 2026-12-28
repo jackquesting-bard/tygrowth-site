@@ -240,3 +240,27 @@
 .art-note:nth-child(3) .art-small { color: var(--color-board-muted); }
 .art-note:nth-child(3) { border-radius: 6px; background: linear-gradient(100deg, var(--color-board-lit), var(--color-ink) 55%); box-shadow: inset 0 1px 0 oklch(var(--lit) / 0.2), var(--cast-lift); }
 .art-note .art-line { font-size: max(13px, 3.7cqw); font-weight: 500; line-height: 1.4; }
+
+.art-sites { height: 84cqw; }
+.art-site { position: absolute; width: 56cqw; height: 46cqw; padding: 4cqw 5cqw; }
+.art-site-page { display: grid; justify-items: start; margin-top: 4cqw; }
+.art-site-page b { width: 36cqw; height: 4cqw; margin-bottom: 1.6cqw; border-radius: 1cqw; background: var(--color-ink); }
+.art-site-page b + b { width: 25cqw; margin-bottom: 4cqw; }
+.art-site-page i { width: 40cqw; height: 1px; margin-bottom: 3cqw; background: var(--color-rule); }
+.art-site-page em { width: 16cqw; height: 5.4cqw; margin-top: 1cqw; border-radius: 1.2cqw; background: var(--color-ink); }
+.art-site:nth-child(1) { left: 0; top: 2cqw; transform: rotate(-4deg); }
+.art-site:nth-child(2) { right: 0; top: 9cqw; transform: rotate(3.4deg); }
+.art-site:nth-child(2) .art-site-page { justify-items: center; }
+.art-site:nth-child(3) { left: 17cqw; top: 33cqw; width: 62cqw; transform: rotate(-0.8deg); border-radius: 6px; background: linear-gradient(100deg, var(--color-board-lit), var(--color-ink) 55%); box-shadow: inset 0 1px 0 oklch(var(--lit) / 0.2), var(--cast-lift); }
+.art-site:nth-child(3) .art-small { color: var(--color-board-type); }
+.art-site:nth-child(3) :is(b, i) { background: var(--color-board-type); }
+.art-site:nth-child(3) i { opacity: 0.35; }
+.art-site:nth-child(3) em { background: #c7f17c; }
+.art-site svg { position: absolute; right: 5cqw; bottom: 5cqw; width: 9cqw; height: 9cqw; }
+
+/* Website service: price line on a sheet, and the three real designs. */
+.price { margin-top: 14px; font-size: 1rem; color: var(--color-muted); }
+.price b { margin-right: 6px; font-size: 2.5rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; color: var(--color-ink); }
+.option-print { padding: 10px 10px 16px; }
+.option-print img { width: 100%; height: auto; border-radius: 3px; }
+.option-print figcaption { padding: 14px 8px 0; font-size: 1rem; line-height: 1.5; }
