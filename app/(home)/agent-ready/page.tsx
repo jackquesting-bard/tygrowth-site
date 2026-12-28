@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
-import { ArrowRight } from "lucide-react";
-import { inter, jakarta } from "@/components/home/fonts";
-import { HomeHeader } from "@/components/home/HomeHeader";
-import { HomeFooter } from "@/components/home/HomeFooter";
-import { NodeDot } from "@/components/home/motifs";
-import { EMAIL, btnPrimary, btnLime, textLink } from "@/components/home/shared";
 import AgentTools from "@/components/agent/AgentTools";
 import AgentSection from "@/components/agent/AgentSection";
+import { CloseCard, DeskPage, FaqSection, ServiceHero, StepsBoard, type Step } from "@/components/home/desk/blocks";
+import { NotesArt } from "@/components/home/desk/ServiceArt";
+import { EMAIL } from "@/components/home/shared";
 
 /* =====================================================================
    Personal agent: business and marketing ops handled by an AI agent
@@ -27,23 +23,9 @@ const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent("Personal agent")}&
   "Hi Jack,\n\nMy business: \nThe tasks eating my week: \nTools I use (email, CRM, calendar, etc.): \n",
 )}`;
 
-const container = "mx-auto max-w-6xl px-5 md:px-6";
-const h2Class =
-  "font-ops-heading text-[30px] font-extrabold leading-[1.12] tracking-[-0.02em] text-ops-ink text-balance md:text-[42px]";
-const h3Class = "font-ops-heading text-[20px] font-bold leading-snug tracking-[-0.02em] text-ops-ink";
-const body = "text-[16px] leading-[1.65] text-ops-text md:text-[17px]";
-const card =
-  "rounded-2xl border border-ops-line/60 bg-ops-card p-7 shadow-[0_1px_2px_rgba(11,43,35,0.04),0_12px_32px_-18px_rgba(11,43,35,0.18)]";
-
-function Eyebrow({ children }: { children: ReactNode }) {
+function EmailButton() {
   return (
-    <p className="text-[13px] font-semibold uppercase leading-none tracking-[0.12em] text-ops-moss">{children}</p>
-  );
-}
-
-function EmailButton({ variant = "primary" }: { variant?: "primary" | "lime" }) {
-  return (
-    <a href={MAILTO} className={variant === "lime" ? btnLime : btnPrimary}>
+    <a href={MAILTO} className="press">
       Email me for details
     </a>
   );
@@ -107,7 +89,7 @@ const MARKETING_OPS: UseCase[] = [
   },
 ];
 
-const STEPS: { label: string; title: string; body: string }[] = [
+const STEPS: Step[] = [
   {
     label: "Step 01",
     title: "Email me your week",
@@ -153,18 +135,18 @@ const FAQ: { q: string; a: string }[] = [
   },
 ];
 
-function UseCaseList({ items }: { items: UseCase[] }) {
+/* The job on the page, and the note your agent would leave on a slip beside it. */
+function JobList({ items }: { items: UseCase[] }) {
   return (
-    <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <ul className="mt-12">
       {items.map((u) => (
-        <li key={u.title} className={card}>
-          <div className="flex items-center gap-3">
-            <NodeDot kind="sage" />
-            <h3 className={h3Class}>{u.title}</h3>
+        <li key={u.title} className="job">
+          <div>
+            <h3>{u.title}</h3>
+            <p className="mt-2 max-w-[56ch]">{u.body}</p>
           </div>
-          <p className={`mt-3 ${body}`}>{u.body}</p>
-          <p className="mt-4 rounded-xl bg-ops-cream px-4 py-3 text-[14.5px] leading-[1.5] text-ops-ink">
-            <span className="mr-1.5 font-semibold text-ops-moss">Your agent:</span>
+          <p className="job-note stock">
+            <span className="mr-1.5 font-semibold">Your agent:</span>
             {u.example}
           </p>
         </li>
@@ -175,133 +157,75 @@ function UseCaseList({ items }: { items: UseCase[] }) {
 
 export default function AgentReadyPage() {
   return (
-    <div
-      className={`theme-ops ${jakarta.variable} ${inter.variable} relative min-h-screen font-ops-body text-[17px] leading-[1.6] antialiased selection:bg-ops-lime selection:text-ops-ink md:text-[18px]`}
+    <DeskPage
+      after={
+        <>
+          <AgentTools />
+          <AgentSection />
+        </>
+      }
     >
-      <div aria-hidden="true" className="ops-grain pointer-events-none fixed inset-0 z-[60] opacity-[0.05]" />
+      <ServiceHero
+        id="agent-hero-heading"
+        note="Your own personal agent"
+        title="Business and marketing ops, handled by your own AI agent."
+        art={<NotesArt notes={[MARKETING_OPS[0], BUSINESS_OPS[4], BUSINESS_OPS[0]]} />}
+        actions={
+          <>
+            <EmailButton />
+            <a href="#use-cases" className="desk-link">
+              See what it can do
+            </a>
+          </>
+        }
+      >
+        <p>
+          The follow-ups, reports, inbox and admin that eat your week. I set up an agent on the tools you already use, it
+          does the work, and you approve what goes out.
+        </p>
+      </ServiceHero>
 
-      <HomeHeader />
+      {/* USE CASES: BUSINESS */}
+      <section id="use-cases" aria-labelledby="agent-business-heading" className="desk-section">
+        <div className="desk-wrap">
+          <p className="desk-note">Business ops</p>
+          <h2 id="agent-business-heading" className="mt-3 max-w-[20ch]">
+            The admin that keeps the lights on.
+          </h2>
+          <JobList items={BUSINESS_OPS} />
+        </div>
+      </section>
 
-      <main>
-        {/* HERO */}
-        <section aria-labelledby="agent-hero-heading" className="relative overflow-hidden">
-          <div
-            aria-hidden="true"
-            className="ops-corner-glow pointer-events-none absolute -left-10 -top-10 h-[360px] w-[360px]"
-          />
-          <div className={`relative ${container} pb-16 pt-14 md:pb-24 md:pt-20`}>
-            <div className="max-w-[780px]">
-              <Eyebrow>Your own personal agent</Eyebrow>
-              <h1
-                id="agent-hero-heading"
-                className="mt-5 font-ops-heading text-[36px] font-extrabold leading-[1.06] tracking-[-0.02em] text-ops-ink text-balance sm:text-[40px] md:text-[52px]"
-              >
-                Business and marketing ops, <span className="text-ops-moss">handled by your own AI agent.</span>
-              </h1>
-              <p className="mt-6 max-w-[36rem] text-ops-text">
-                The follow-ups, reports, inbox and admin that eat your week. I set up an agent on the tools you already
-                use, it does the work, and you approve what goes out.
-              </p>
-              <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-                <EmailButton />
-                <a href="#use-cases" className={textLink}>
-                  See what it can do
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+      {/* USE CASES: MARKETING */}
+      <section aria-labelledby="agent-marketing-heading" className="desk-section felt">
+        <div className="desk-wrap">
+          <p className="desk-note">Marketing ops</p>
+          <h2 id="agent-marketing-heading" className="mt-3 max-w-[20ch]">
+            The marketing that never gets done.
+          </h2>
+          <JobList items={MARKETING_OPS} />
+          <p className="mt-10 max-w-[44rem]">
+            These are examples, not a menu. Your agent gets built around the tasks that cost you the most time.
+          </p>
+        </div>
+      </section>
 
-        {/* USE CASES: BUSINESS */}
-        <section id="use-cases" aria-labelledby="agent-business-heading" className="scroll-mt-20 bg-ops-card/60 py-20 md:py-28">
-          <div className={container}>
-            <Eyebrow>Business ops</Eyebrow>
-            <h2 id="agent-business-heading" className={`mt-4 max-w-[40rem] ${h2Class}`}>
-              The admin that keeps the lights on.
-            </h2>
-            <UseCaseList items={BUSINESS_OPS} />
-          </div>
-        </section>
+      <StepsBoard
+        id="agent-how-heading"
+        title="Start with one task. Hand over the next when you trust it."
+        steps={STEPS}
+      />
 
-        {/* USE CASES: MARKETING */}
-        <section aria-labelledby="agent-marketing-heading" className="py-20 md:py-28">
-          <div className={container}>
-            <Eyebrow>Marketing ops</Eyebrow>
-            <h2 id="agent-marketing-heading" className={`mt-4 max-w-[40rem] ${h2Class}`}>
-              The marketing that never gets done.
-            </h2>
-            <UseCaseList items={MARKETING_OPS} />
-            <p className={`mt-8 max-w-[44rem] ${body}`}>
-              These are examples, not a menu. Your agent gets built around the tasks that cost you the most time.
-            </p>
-          </div>
-        </section>
+      <FaqSection faqs={FAQ} id="agent-faq-heading" className="py-[var(--section-gap)]" />
 
-        {/* HOW IT WORKS */}
-        <section id="how-it-works" aria-labelledby="agent-how-heading" className="scroll-mt-20 bg-ops-card/60 py-20 md:py-28">
-          <div className={container}>
-            <Eyebrow>How it works</Eyebrow>
-            <h2 id="agent-how-heading" className={`mt-4 max-w-[40rem] ${h2Class}`}>
-              Start with one task. Hand over the next when you trust it.
-            </h2>
-            <ol className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-              {STEPS.map((s) => (
-                <li key={s.label}>
-                  <Eyebrow>{s.label}</Eyebrow>
-                  <h3 className={`mt-3 ${h3Class}`}>{s.title}</h3>
-                  <p className={`mt-3 ${body}`}>{s.body}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section id="faq" aria-labelledby="agent-faq-heading" className="scroll-mt-20 py-20 md:py-28">
-          <div className={`${container} max-w-4xl`}>
-            <Eyebrow>FAQ</Eyebrow>
-            <h2 id="agent-faq-heading" className={`mt-4 ${h2Class}`}>
-              Common questions
-            </h2>
-            <div className="mt-10 divide-y divide-ops-line/60 border-y border-ops-line/60">
-              {FAQ.map((f) => (
-                <details key={f.q} className="group py-5">
-                  <summary className="cursor-pointer list-none font-ops-heading text-[18px] font-bold text-ops-ink">
-                    {f.q}
-                  </summary>
-                  <p className={`mt-3 ${body}`}>{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section aria-labelledby="agent-cta-heading" className="ops-dark bg-ops-ink py-20 text-ops-cream md:py-24">
-          <div className={`${container} text-center`}>
-            <h2
-              id="agent-cta-heading"
-              className="font-ops-heading text-[30px] font-extrabold leading-[1.12] tracking-[-0.02em] text-balance md:text-[42px]"
-            >
-              Tell me what eats your week.
-            </h2>
-            <p className="mx-auto mt-5 max-w-[34rem] text-ops-cream/85">
-              Email me the tasks you&apos;d hand off first and the tools you use. I&apos;ll reply with what your agent
-              would take over and what it costs.
-            </p>
-            <div className="mt-9">
-              <EmailButton variant="lime" />
-            </div>
-            <p className="mt-5 text-[15px] text-ops-cream/75">{EMAIL}</p>
-          </div>
-        </section>
-      </main>
-
-      <AgentTools />
-      <AgentSection />
-
-      <HomeFooter />
-    </div>
+      <CloseCard
+        id="agent-cta-heading"
+        title="Tell me what eats your week."
+        body="Email me the tasks you'd hand off first and the tools you use. I'll reply with what your agent would take over and what it costs."
+      >
+        <EmailButton />
+        <p className="mt-5 text-[16px]">{EMAIL}</p>
+      </CloseCard>
+    </DeskPage>
   );
 }

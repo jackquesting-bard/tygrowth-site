@@ -3,9 +3,12 @@
 Next.js 15 (App Router), React 19, Tailwind CSS v4, TypeScript. Package manager: pnpm.
 `pnpm install`, `pnpm dev`, `pnpm build`. Vercel deploys `main` to the live site and every other branch to a preview.
 
-- Home page: `app/(home)/page.tsx`. Shared pieces: `components/home/`. Theme tokens: `app/(home)/home.css`.
+- Home page: `app/(home)/page.tsx`. Service pages: `app/(home)/services/*` and `app/(home)/agent-ready`.
+- Their look is version B, "stationery on a desk": shared pieces in `components/home/desk/blocks.tsx`, styles and tokens in `components/home/desk/desk.css` (scoped to `.desk`), hero drawings in `ServiceArt.tsx` and `HeroStationery.tsx`. Build new pages from these.
+- Client logos: add the file to `public/logos/brands/` (one color, transparent, #0b2b23), then an entry in `BRANDS` in `components/home/blocks.tsx`.
+- SEO: each page sets its own title, description and canonical. Add new pages to `app/sitemap.ts`.
 - Agent layer: `lib/agent/`, `app/api/agent/`, `components/agent/`, documented in `docs/agent-layer.md`.
-- `components/home/blocks.tsx` and `motifs.tsx` are also used by the service pages. Changing them changes every page.
+- `HomeHeader`, `HomeFooter` and `motifs.tsx` are shared with `/holiday` too.
 
 ## Rules
 
@@ -19,11 +22,4 @@ Next.js 15 (App Router), React 19, Tailwind CSS v4, TypeScript. Package manager:
 
 ## Design versions
 
-The words, links and section order are the same in every version. Only the look changes.
-
-| Version | Branch | Look |
-| --- | --- | --- |
-| A | `main` | Current site, the control |
-| B | `design/hallmark` | Hallmark, Coral theme: printed stationery on a desk |
-| C | `design/unslop` | Unslop: same layout, flat introduction cards |
-| D | `design/canvas` | Night map: dark hero with one Hairline figure |
+Version B (`design/hallmark`) was chosen and now covers the home and service pages. The other versions stay on their branches for reference: `design/unslop` (C, introduction cards) and `design/canvas` (D, night map).

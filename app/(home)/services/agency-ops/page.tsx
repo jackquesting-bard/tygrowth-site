@@ -1,31 +1,21 @@
 import type { Metadata } from "next";
-import { ArrowDown } from "lucide-react";
+import { BRANDS, NewTab } from "@/components/home/blocks";
 import {
-  BRANDS,
-  BookButton,
-  BulletList,
-  Eyebrow,
+  Book,
+  CloseCard,
+  SheetList,
+  DeskLink,
+  DeskPage,
   FaqSection,
-  FinalCta,
   FitSection,
-  LogoStrip,
-  MoreLink,
-  NewTab,
-  NodeLines,
-  OpsPage,
-  PullQuote,
+  Letter,
+  Logos,
+  ProblemSection,
   ServiceHero,
-  Timeline,
-  cardClass,
-  container,
-  h2Class,
-  h3Class,
-  sectionClass,
-  smallBody,
-  type TimelineItem,
-} from "@/components/home/blocks";
-import { CommunityCircuit, IconAgents, IconAutomation, IconOpsSystems } from "@/components/home/motifs";
-import { btnPrimary, textLink } from "@/components/home/shared";
+  StepsBoard,
+  type Step,
+} from "@/components/home/desk/blocks";
+import { FilesArt } from "@/components/home/desk/ServiceArt";
 
 /* =====================================================================
    Services: Agency Ops. Marketing agencies sell to other businesses too,
@@ -66,7 +56,6 @@ const SERVICE_CARDS = [
       "Content workflows, from raw files to scheduled posts",
       "Reports, pitch decks, and strategy docs",
     ],
-    Icon: IconOpsSystems,
   },
   {
     label: "For your clients",
@@ -78,29 +67,25 @@ const SERVICE_CARDS = [
       "Google review requests",
       "Event and promo messaging by text and email",
     ],
-    Icon: IconAutomation,
   },
 ];
 
-const STEPS: TimelineItem[] = [
-  { label: "Step 01", title: "20-minute fit call", body: "We go through your week. If I’m not a fit, I’ll tell you.", node: "ink" },
+const STEPS: Step[] = [
+  { label: "Step 01", title: "20-minute fit call", body: "We go through your week. If I’m not a fit, I’ll tell you." },
   {
     label: "Step 02",
     title: "Start with your list",
     body: "You hand me the tasks you’re stuck doing. I take them over, and we meet once a week.",
-    node: "ring",
   },
   {
     label: "Step 03",
     title: "Turn repeats into systems",
     body: "Work that repeats becomes a template, an automation, or an AI agent, so your hours come back.",
-    node: "sage",
   },
   {
     label: "Step 04",
     title: "Add client services",
     body: "When you’re ready, I build backend systems for your clients. You sell it, I build it, we split it.",
-    node: "lime",
   },
 ];
 
@@ -131,21 +116,17 @@ const FAQS = [
 
 export default function AgencyOpsPage() {
   return (
-    <OpsPage>
+    <DeskPage>
       <ServiceHero
         id="agency-hero-heading"
-        eyebrow="Services · Agency Ops"
-        title={
-          <>
-            Your agency’s back office, <span className="text-ops-moss">handled.</span>
-          </>
-        }
+        note="Services · Agency Ops"
+        title="Your agency’s back office, handled."
+        art={<FilesArt tabs={["Onboarding", "CRM", "Client tracking", "Reports", "Decks"]} />}
         actions={
           <>
-            <BookButton />
-            <a href="#what-i-do" className={textLink}>
+            <Book />
+            <a href="#what-i-do" className="desk-link">
               See what I take on
-              <ArrowDown className="size-4" aria-hidden="true" />
             </a>
           </>
         }
@@ -159,161 +140,111 @@ export default function AgencyOpsPage() {
       </ServiceHero>
 
       {/* PROOF */}
-      <section aria-label="Agencies I work with" className="scroll-mt-20">
-        <div className={container}>
-          <LogoStrip
+      <section aria-label="Agencies I work with" className="scroll-mt-20 pt-14 md:pt-16">
+        <div className="desk-wrap">
+          <Logos
             heading="Agencies I’ve built for"
             brands={[BRANDS.simplyJess, BRANDS.visualsByJess, BRANDS.becks]}
             caption="Ops and systems work for Simply Jess Agency and BecksTheSocial. It’s here to show the kind of thing I can build for your agency."
           />
-          <div className="mt-10 md:mt-12">
-            <PullQuote
-              quote={JESS_QUOTE}
-              name="Jess Marquez"
-              detail="Simply Jess Agency"
-              logo={{ src: "/logos/brands/simply-jess.png", alt: "Simply Jess Agency logo", width: 643, height: 194 }}
-            />
+          <div className="mx-auto mt-14 max-w-[920px]">
+            <Letter quote={JESS_QUOTE} name="Jess Marquez" detail="Simply Jess Agency" />
           </div>
         </div>
       </section>
 
-      {/* PROBLEM */}
-      <section aria-labelledby="problem-heading" className="py-16 md:py-24">
-        <div className={container}>
-          <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-6">
-              <Eyebrow>The problem</Eyebrow>
-              <h2 id="problem-heading" className={`mt-4 ${h2Class}`}>
-                You started an agency to do the work. Now you run the back office.
-              </h2>
-            </div>
-            <p className="text-ops-text lg:col-span-6 lg:pt-9">
-              Every new client adds another login, another spreadsheet, and another follow-up you have to remember. Your
-              CRM, inbox, project board, and calendar each hold part of the picture, and you end up being the glue
-              between them. That glue work eats the hours you meant to spend on clients and growth.
-            </p>
-          </div>
-          <div className="mt-14">
-            <NodeLines items={PROBLEMS} />
-          </div>
-        </div>
-      </section>
+      <ProblemSection
+        id="problem-heading"
+        note="The problem"
+        title="You started an agency to do the work. Now you run the back office."
+        body="Every new client adds another login, another spreadsheet, and another follow-up you have to remember. Your CRM, inbox, project board, and calendar each hold part of the picture, and you end up being the glue between them. That glue work eats the hours you meant to spend on clients and growth."
+        lines={PROBLEMS}
+      />
 
       {/* WHAT I DO */}
-      <section id="what-i-do" aria-labelledby="what-heading" className={sectionClass}>
-        <div className={container}>
-          <div className="max-w-3xl">
-            <Eyebrow>What I do</Eyebrow>
-            <h2 id="what-heading" className={`mt-4 ${h2Class}`}>
+      <section id="what-i-do" aria-labelledby="what-heading" className="desk-section felt">
+        <div className="desk-wrap">
+          <p className="desk-note">What I do</p>
+          <div className="mt-3 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <h2 id="what-heading" className="lg:col-span-6">
               One partner, two ways to use me.
             </h2>
-            <p className="mt-5 max-w-2xl text-ops-text">
+            <p className="lg:col-span-6">
               I start inside your agency. Once your back office runs without you in the middle, I can also build for
               your clients.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2 md:gap-6">
-            {SERVICE_CARDS.map(({ label, title, body, items, Icon }) => (
-              <article key={label} className={`${cardClass} flex flex-col p-7 md:p-9`}>
-                <Icon className="h-10 w-[88px]" />
-                <Eyebrow className="mt-7">{label}</Eyebrow>
-                <h3 className={`mt-3 ${h3Class}`}>{title}</h3>
-                <p className={`mt-3 ${smallBody}`}>{body}</p>
-                <div className={`mt-6 border-t border-ops-line/60 pt-6 ${smallBody}`}>
-                  <BulletList items={items} />
-                </div>
+          <div className="mt-12 grid items-start gap-6 md:grid-cols-2">
+            {SERVICE_CARDS.map(({ label, title, body, items }) => (
+              <article key={label} className="sheet stock">
+                <p className="desk-note">{label}</p>
+                <h3 className="mt-2">{title}</h3>
+                <p className="mt-3">{body}</p>
+                <div className="sheet-rule" />
+                <SheetList items={items} />
               </article>
             ))}
           </div>
 
-          <div className="mt-5 grid gap-6 rounded-2xl border border-ops-line/70 bg-ops-card p-7 md:mt-6 md:grid-cols-[auto_1fr] md:items-center md:gap-8 md:p-9">
-            <IconAgents className="h-10 w-[88px]" />
-            <div>
-              <h3 className={h3Class}>It gets lighter every month.</h3>
-              <p className={`mt-2 ${smallBody}`}>
-                Anything we do more than twice becomes a template, an automation, or an AI agent. The same work takes
-                less time each month, and my time moves to the next thing on your list.
-              </p>
-            </div>
+          <div className="mt-14 grid gap-4 lg:grid-cols-12 lg:gap-12">
+            <h3 className="lg:col-span-5">It gets lighter every month.</h3>
+            <p className="lg:col-span-7">
+              Anything we do more than twice becomes a template, an automation, or an AI agent. The same work takes less
+              time each month, and my time moves to the next thing on your list.
+            </p>
           </div>
 
-          <p className="mt-6 text-[14px] text-ops-text/80">
-            Not included: software subscriptions, SMS and email usage fees, ad spend.
-          </p>
+          <p className="mt-10 text-[16px]">Not included: software subscriptions, SMS and email usage fees, ad spend.</p>
         </div>
       </section>
 
-      {/* HOW IT WORKS */}
-      <section id="how-it-works" aria-labelledby="how-heading" className={sectionClass}>
-        <div className={container}>
-          <div className="max-w-2xl">
-            <Eyebrow>How it works</Eyebrow>
-            <h2 id="how-heading" className={`mt-4 ${h2Class}`}>
-              Start small. Build from there.
-            </h2>
-          </div>
-          <div className="mt-14 md:mt-16">
-            <Timeline items={STEPS} colsClass="lg:grid-cols-4" />
-          </div>
-        </div>
-      </section>
+      <StepsBoard id="how-heading" title="Start small. Build from there." steps={STEPS} />
 
       {/* WHAT I'VE BUILT */}
-      <section id="results" aria-labelledby="results-heading" className={sectionClass}>
-        <div className={container}>
-          <Eyebrow>What I can build</Eyebrow>
-          <h2 id="results-heading" className={`mt-4 ${h2Class}`}>
+      <section id="results" aria-labelledby="results-heading" className="desk-section felt">
+        <div className="desk-wrap">
+          <p className="desk-note">What I can build</p>
+          <h2 id="results-heading" className="mt-3">
             What I’ve built for two agencies
           </h2>
-          <p className="mt-5 max-w-2xl text-ops-text">
+          <p className="mt-5 max-w-[42rem]">
             Every agency is set up a little differently, but the problems rhyme. Here’s the work, so you can picture what
             it would look like in yours.
           </p>
 
-          <article className={`${cardClass} mt-12 overflow-hidden`}>
-            <div className="grid lg:grid-cols-[1fr_340px]">
-              <div className="p-7 md:p-10">
-                <h3 className="font-ops-heading text-[24px] font-extrabold tracking-[-0.02em] text-ops-ink md:text-[28px]">
-                  Simply Jess Agency
-                </h3>
-                <p className="mt-1 text-ops-text/80">An events and creative agency</p>
-                <div className={`mt-7 ${smallBody}`}>
-                  <BulletList
-                    items={[
-                      "Merged contacts from Shopify, her phone, her event app, and email into one CRM",
-                      "2,446 past customers opted in to email and ready for her first win-back campaign",
-                      "Built the content workflow her editors use, from raw files to scheduled posts",
-                      "Her white-label tech partner: she sells CRM and automation to her clients, and I build it",
-                    ]}
-                  />
-                </div>
-              </div>
-              <div className="ops-dark relative flex flex-col justify-center overflow-hidden bg-gradient-to-br from-ops-forest to-ops-ink px-7 pb-8 pt-16 md:px-10 md:pb-10">
-                <CommunityCircuit glowId="ops-case-glow" className="absolute left-0 top-6 h-7 w-[220px] opacity-60" />
-                <p className="font-ops-heading text-[52px] font-extrabold leading-none tracking-[-0.02em] text-ops-cream md:text-[60px]">
-                  4 → 1
-                </p>
-                <p className="mt-3 text-ops-cream/85">contact lists merged into one CRM</p>
-              </div>
-            </div>
-          </article>
-
-          <article className={`${cardClass} mt-5 p-7 md:mt-6 md:p-10`}>
-            <h3 className="font-ops-heading text-[22px] font-extrabold tracking-[-0.02em] text-ops-ink md:text-[24px]">
-              BecksTheSocial
-            </h3>
-            <p className="mt-1 text-ops-text/80">A Miami social media agency</p>
-            <div className={`mt-6 ${smallBody}`}>
-              <BulletList
+          <article className="stock mt-12 grid lg:grid-cols-[1fr_340px]">
+            <div className="sheet">
+              <h3>Simply Jess Agency</h3>
+              <p className="desk-note mt-1">An events and creative agency</p>
+              <div className="sheet-rule" />
+              <SheetList
                 items={[
-                  "Weekly ops support for the owner: I take over the tasks she hands me",
-                  "Each week we pick the next piece of her workflow to turn into a system",
-                  "White-label client strategy decks with positioning, content pillars, cadence and a 90-day plan",
-                  "A repeatable Canva and PowerPoint pipeline, so new decks start from discovery notes",
+                  "Merged contacts from Shopify, her phone, her event app, and email into one CRM",
+                  "2,446 past customers opted in to email and ready for her first win-back campaign",
+                  "Built the content workflow her editors use, from raw files to scheduled posts",
+                  "Her white-label tech partner: she sells CRM and automation to her clients, and I build it",
                 ]}
               />
             </div>
+            <div className="sheet-side board ops-dark">
+              <p className="sheet-figure">4 → 1</p>
+              <p className="mt-3">contact lists merged into one CRM</p>
+            </div>
+          </article>
+
+          <article className="sheet stock mt-6">
+            <h3>BecksTheSocial</h3>
+            <p className="desk-note mt-1">A Miami social media agency</p>
+            <div className="sheet-rule" />
+            <SheetList
+              items={[
+                "Weekly ops support for the owner: I take over the tasks she hands me",
+                "Each week we pick the next piece of her workflow to turn into a system",
+                "White-label client strategy decks with positioning, content pillars, cadence and a 90-day plan",
+                "A repeatable Canva and PowerPoint pipeline, so new decks start from discovery notes",
+              ]}
+            />
           </article>
         </div>
       </section>
@@ -325,35 +256,32 @@ export default function AgencyOpsPage() {
 
       <FaqSection faqs={FAQS} />
 
-      <FinalCta
+      <CloseCard
         title="See what I can take off your plate."
         body="Book a 20-minute call. We’ll walk through your week, and you’ll leave knowing the first thing I’d take over. If it’s not a fit, I’ll tell you."
       />
 
       {/* FREE AGENCY-OWNER GROUP */}
-      <section id="community" aria-labelledby="community-heading" className="scroll-mt-20 py-16 md:py-20">
-        <div className={container}>
-          <div className={`${cardClass} mx-auto max-w-3xl px-6 pb-12 pt-8 text-center md:px-12 md:pb-14 md:pt-10`}>
-            <CommunityCircuit className="mx-auto h-7 w-[220px]" />
-            <Eyebrow className="mt-6">Free community</Eyebrow>
-            <h2
-              id="community-heading"
-              className="mx-auto mt-4 max-w-xl font-ops-heading text-[26px] font-extrabold leading-[1.18] tracking-[-0.02em] text-ops-ink text-balance md:text-[34px]"
-            >
+      <section id="community" aria-labelledby="community-heading" className="desk-section">
+        <div className="desk-wrap grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="lg:col-span-8">
+            <p className="desk-note">Free community</p>
+            <h2 id="community-heading" className="mt-3">
               Want to join a free group with other Marketing Agency Owners?
             </h2>
-            <p className="mt-4 text-ops-text">Sign up here to request a seat. Limited spots available.</p>
-            <a href={COMMUNITY_URL} target="_blank" rel="noopener noreferrer" className={`mt-8 ${btnPrimary}`}>
+            <p className="mt-5">Sign up here to request a seat. Limited spots available.</p>
+          </div>
+          <div className="lg:col-span-4 lg:justify-self-end">
+            <a href={COMMUNITY_URL} target="_blank" rel="noopener noreferrer" className="press press--card">
               Request a seat
               <NewTab />
             </a>
           </div>
-          <p className="mt-6 text-center text-[15px] text-ops-text">
-            Not an agency?{" "}
-            <MoreLink href="/services/b2b-marketing-partner">See B2B Marketing Partner</MoreLink>
+          <p className="border-t border-[var(--color-rule)] pt-6 lg:col-span-12">
+            Not an agency? <DeskLink href="/services/b2b-marketing-partner">See B2B Marketing Partner</DeskLink>
           </p>
         </div>
       </section>
-    </OpsPage>
+    </DeskPage>
   );
 }

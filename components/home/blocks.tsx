@@ -257,6 +257,26 @@ export const BRANDS: Record<string, Brand> = {
     size: "h-10 md:h-11",
     withName: true,
   },
+  aBusinessManager: {
+    name: "A Business Manager",
+    href: "https://abusinessmanager.com/",
+    logo: { src: "/logos/brands/a-business-manager.png", width: 1000, height: 140 },
+    size: "h-9 md:h-10",
+  },
+  devma: {
+    name: "Devma",
+    href: "https://devma.co/",
+    logo: { src: "/logos/brands/devma.png", width: 208, height: 280 },
+    size: "h-9 md:h-10",
+    withName: true,
+  },
+  aiStore: {
+    name: "The AI Store",
+    href: "https://theaistoreopportunity.com/",
+    logo: { src: "/logos/brands/the-ai-store.png", width: 340, height: 285 },
+    size: "h-9 md:h-10",
+    withName: true,
+  },
   luzMac: {
     name: "Luz Mac Stories",
     logo: { src: "/logos/brands/luz-mac-stories.png", width: 256, height: 256 },

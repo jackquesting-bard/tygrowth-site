@@ -1,28 +1,19 @@
 import type { Metadata } from "next";
-import { ArrowDown } from "lucide-react";
+import { BRANDS } from "@/components/home/blocks";
 import {
-  BRANDS,
-  BookButton,
-  BulletList,
-  Eyebrow,
+  Book,
+  CloseCard,
+  SheetList,
+  DeskPage,
   FaqSection,
-  FinalCta,
   FitSection,
-  LogoStrip,
-  NodeLines,
-  OpsPage,
+  Logos,
+  ProblemSection,
   ServiceHero,
-  Timeline,
-  cardClass,
-  container,
-  h2Class,
-  h3Class,
-  sectionClass,
-  smallBody,
-  type TimelineItem,
-} from "@/components/home/blocks";
-import { NodeDot } from "@/components/home/motifs";
-import { textLink } from "@/components/home/shared";
+  StepsBoard,
+  type Step,
+} from "@/components/home/desk/blocks";
+import { PlanArt } from "@/components/home/desk/ServiceArt";
 
 /* =====================================================================
    Services: B2B Marketing Partner. The main offer.
@@ -108,30 +99,26 @@ const COMPARE: { row: string; hire: string; agency: string; partner: string }[] 
   },
 ];
 
-const STEPS: TimelineItem[] = [
+const STEPS: Step[] = [
   {
     label: "Weeks 1 to 2",
     title: "Setup",
     body: "An interview, a voice guide, a review of what you already have, and starting numbers for LinkedIn, your website and email.",
-    node: "ink",
   },
   {
     label: "Every week or two",
     title: "Check-in",
     body: "I bring at least five ideas from your industry’s news. You bring what happened. We keep a shared topic list.",
-    node: "ring",
   },
   {
     label: "In between",
     title: "I build and ship",
     body: "Drafts come to you for approval. Sales materials land on agreed dates. Posts go out even when you’re traveling.",
-    node: "sage",
   },
   {
     label: "Every month",
     title: "Review",
     body: "What moved, where the time went by area, and what we focus on next.",
-    node: "lime",
   },
 ];
 
@@ -168,21 +155,17 @@ const FAQS = [
 
 export default function B2BMarketingPartnerPage() {
   return (
-    <OpsPage>
+    <DeskPage>
       <ServiceHero
         id="partner-hero-heading"
-        eyebrow="Services · B2B Marketing Partner"
-        title={
-          <>
-            Your outsourced marketing lead, <span className="text-ops-moss">for firms without one.</span>
-          </>
-        }
+        note="Services · B2B Marketing Partner"
+        title="Your outsourced marketing lead, for firms without one."
+        art={<PlanArt steps={STEPS} />}
         actions={
           <>
-            <BookButton />
-            <a href="#included" className={textLink}>
+            <Book />
+            <a href="#included" className="desk-link">
               See what’s included
-              <ArrowDown className="size-4" aria-hidden="true" />
             </a>
           </>
         }
@@ -194,57 +177,49 @@ export default function B2BMarketingPartnerPage() {
         </p>
       </ServiceHero>
 
-      <section aria-label="Brands I’ve worked with" className="scroll-mt-20">
-        <div className={container}>
-          <LogoStrip
+      <section aria-label="Brands I’ve worked with" className="scroll-mt-20 pt-14 md:pt-16">
+        <div className="desk-wrap">
+          <Logos
             heading="Brands I’ve worked with"
-            brands={[BRANDS.closir, BRANDS.lexipol, BRANDS.trileader, BRANDS.nomedic]}
+            brands={[
+              BRANDS.closir,
+              BRANDS.lexipol,
+              BRANDS.devma,
+              BRANDS.aBusinessManager,
+              BRANDS.trileader,
+              BRANDS.nomedic,
+            ]}
           />
         </div>
       </section>
 
-      {/* SIGNS */}
-      <section aria-labelledby="signs-heading" className="py-16 md:py-24">
-        <div className={container}>
-          <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-6">
-              <Eyebrow>Sound familiar?</Eyebrow>
-              <h2 id="signs-heading" className={`mt-4 ${h2Class}`}>
-                You’re great at the work. Marketing it keeps landing at the bottom of the list.
-              </h2>
-            </div>
-            <p className="text-ops-text lg:col-span-6 lg:pt-9">
-              Most of the firms I talk to grew on reputation. The work is strong, the clients are happy, and marketing
-              never had an owner. That tends to be fine until referrals slow down, a partner asks for something to send
-              around, or you want to hire and nobody outside your circle knows who you are.
-            </p>
-          </div>
-          <div className="mt-14">
-            <NodeLines items={SIGNS} />
-          </div>
-        </div>
-      </section>
+      <ProblemSection
+        id="signs-heading"
+        note="Sound familiar?"
+        title="You’re great at the work. Marketing it keeps landing at the bottom of the list."
+        body="Most of the firms I talk to grew on reputation. The work is strong, the clients are happy, and marketing never had an owner. That tends to be fine until referrals slow down, a partner asks for something to send around, or you want to hire and nobody outside your circle knows who you are."
+        lines={SIGNS}
+      />
 
       {/* WHAT'S INCLUDED */}
-      <section id="included" aria-labelledby="included-heading" className={sectionClass}>
-        <div className={container}>
-          <div className="max-w-3xl">
-            <Eyebrow>What’s included</Eyebrow>
-            <h2 id="included-heading" className={`mt-4 ${h2Class}`}>
+      <section id="included" aria-labelledby="included-heading" className="desk-section felt">
+        <div className="desk-wrap">
+          <p className="desk-note">What’s included</p>
+          <div className="mt-3 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <h2 id="included-heading" className="lg:col-span-6">
               The pieces we pick from.
             </h2>
-            <p className="mt-5 text-ops-text">
+            <p className="lg:col-span-6">
               Nobody needs all of it on day one. We start with whatever is closest to revenue for you, which is often the
               sales materials, and build from there.
             </p>
           </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-2 md:gap-6">
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
             {INCLUDED.map((g) => (
-              <article key={g.title} className={`${cardClass} p-7 md:p-9`}>
-                <h3 className={h3Class}>{g.title}</h3>
-                <div className={`mt-5 ${smallBody}`}>
-                  <BulletList items={g.items} />
-                </div>
+              <article key={g.title} className="sheet stock">
+                <h3>{g.title}</h3>
+                <div className="sheet-rule" />
+                <SheetList items={g.items} />
               </article>
             ))}
           </div>
@@ -252,39 +227,46 @@ export default function B2BMarketingPartnerPage() {
       </section>
 
       {/* COMPARE */}
-      <section aria-labelledby="compare-heading" className={sectionClass}>
-        <div className={container}>
-          <Eyebrow>Why a partner</Eyebrow>
-          <h2 id="compare-heading" className={`mt-4 max-w-3xl ${h2Class}`}>
+      <section aria-labelledby="compare-heading" className="desk-section">
+        <div className="desk-wrap">
+          <p className="desk-note">Why a partner</p>
+          <h2 id="compare-heading" className="mt-3 max-w-[20ch]">
             Somewhere between a new hire and an agency.
           </h2>
-          <div className={`${cardClass} mt-12 overflow-x-auto`}>
-            <table className="w-full min-w-[640px] text-left text-[15.5px] md:text-[16.5px]">
-              <thead>
-                <tr className="border-b border-ops-line/70">
-                  <th scope="col" className="px-6 py-5 font-semibold text-ops-text/70">
+          <div className="stock mt-12">
+            {/* Roles are spelled out because the phone layout changes how the table displays. */}
+            <table role="table" className="compare">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col">
                     <span className="sr-only">Question</span>
                   </th>
-                  <th scope="col" className="px-6 py-5 font-ops-heading font-bold text-ops-ink">
+                  <th role="columnheader" scope="col">
                     Marketing hire
                   </th>
-                  <th scope="col" className="px-6 py-5 font-ops-heading font-bold text-ops-ink">
+                  <th role="columnheader" scope="col">
                     Agency
                   </th>
-                  <th scope="col" className="bg-ops-lime/35 px-6 py-5 font-ops-heading font-bold text-ops-ink">
+                  <th role="columnheader" scope="col" className="is-partner">
                     Marketing partner
                   </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup">
                 {COMPARE.map((r) => (
-                  <tr key={r.row} className="border-b border-ops-line/50 last:border-b-0">
-                    <th scope="row" className="px-6 py-5 font-semibold text-ops-ink">
+                  <tr key={r.row} role="row">
+                    <th role="rowheader" scope="row">
                       {r.row}
                     </th>
-                    <td className="px-6 py-5 text-ops-text">{r.hire}</td>
-                    <td className="px-6 py-5 text-ops-text">{r.agency}</td>
-                    <td className="bg-ops-lime/20 px-6 py-5 font-medium text-ops-ink">{r.partner}</td>
+                    <td role="cell" data-label="Marketing hire">
+                      {r.hire}
+                    </td>
+                    <td role="cell" data-label="Agency">
+                      {r.agency}
+                    </td>
+                    <td role="cell" data-label="Marketing partner" className="is-partner">
+                      {r.partner}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -293,20 +275,7 @@ export default function B2BMarketingPartnerPage() {
         </div>
       </section>
 
-      {/* HOW IT WORKS */}
-      <section id="how-it-works" aria-labelledby="how-heading" className={sectionClass}>
-        <div className={container}>
-          <div className="max-w-2xl">
-            <Eyebrow>How it works</Eyebrow>
-            <h2 id="how-heading" className={`mt-4 ${h2Class}`}>
-              A short setup, then a steady rhythm.
-            </h2>
-          </div>
-          <div className="mt-14 md:mt-16">
-            <Timeline items={STEPS} colsClass="lg:grid-cols-4" />
-          </div>
-        </div>
-      </section>
+      <StepsBoard id="how-heading" title="A short setup, then a steady rhythm." steps={STEPS} />
 
       <FitSection
         forText="Owners and partners of B2B service firms (consultancies, accounting and finance firms, software and tech partners, agencies), roughly 5 to 50 people, growing on referrals, with nobody focused on marketing. Especially if you’d rather have someone think alongside you than someone to manage."
@@ -315,10 +284,10 @@ export default function B2BMarketingPartnerPage() {
 
       <FaqSection faqs={FAQS} />
 
-      <FinalCta
+      <CloseCard
         title="See what I’d do in your first month."
         body="Book a 20-minute call. Tell me how you win work today, and I’ll tell you where I’d start. If it’s not a fit, I’ll say so."
       />
-    </OpsPage>
+    </DeskPage>
   );
 }

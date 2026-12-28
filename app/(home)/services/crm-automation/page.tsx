@@ -1,27 +1,18 @@
 import type { Metadata } from "next";
-import { ArrowDown } from "lucide-react";
 import {
-  BookButton,
-  BulletList,
-  Eyebrow,
+  Book,
+  CloseCard,
+  SheetList,
+  DeskLink,
+  DeskPage,
   FaqSection,
-  FinalCta,
   FitSection,
-  MoreLink,
-  NodeLines,
-  OpsPage,
+  ProblemSection,
   ServiceHero,
-  Timeline,
-  cardClass,
-  container,
-  h2Class,
-  h3Class,
-  sectionClass,
-  smallBody,
-  type TimelineItem,
-} from "@/components/home/blocks";
-import { CommunityCircuit, IconAgents, IconAutomation, IconOpsSystems } from "@/components/home/motifs";
-import { textLink } from "@/components/home/shared";
+  StepsBoard,
+  type Step,
+} from "@/components/home/desk/blocks";
+import { ListsArt } from "@/components/home/desk/ServiceArt";
 
 /* =====================================================================
    Services: CRM & Automation. The marketing partner offer with a
@@ -53,7 +44,6 @@ const BUILDS = [
       "Deduping, tags and custom fields that match how you sell",
       "Pipelines so you can see where every deal stands",
     ],
-    Icon: IconOpsSystems,
   },
   {
     title: "Workflows and automations",
@@ -64,7 +54,6 @@ const BUILDS = [
       "Win-back and reactivation campaigns to past customers",
       "Google review requests at the right moment",
     ],
-    Icon: IconAutomation,
   },
   {
     title: "Technical setup and guidance",
@@ -75,34 +64,29 @@ const BUILDS = [
       "Setups for several brands or locations under one roof",
       "SOPs and walkthrough videos so your team can run it",
     ],
-    Icon: IconAgents,
   },
 ];
 
-const STEPS: TimelineItem[] = [
+const STEPS: Step[] = [
   {
     label: "Step 01",
     title: "20-minute fit call",
     body: "Tell me what you’re using and where leads slip. If I’m not the right person for the build, I’ll tell you.",
-    node: "ink",
   },
   {
     label: "Step 02",
     title: "Map what you have",
     body: "I go through your current tools, contacts and follow-up, and rank what to fix first by what it’s costing you.",
-    node: "ring",
   },
   {
     label: "Step 03",
     title: "Build in phases",
     body: "Fixed scope for each phase, with SOPs and walkthroughs so the system doesn’t live in my head.",
-    node: "sage",
   },
   {
     label: "Step 04",
     title: "Keep it running",
     body: "Optional monthly partnership: I tune the workflows, add the next build and advise on the marketing around it.",
-    node: "lime",
   },
 ];
 
@@ -135,21 +119,17 @@ const FAQS = [
 
 export default function CrmAutomationPage() {
   return (
-    <OpsPage>
+    <DeskPage>
       <ServiceHero
         id="crm-hero-heading"
-        eyebrow="Services · CRM & Automation"
-        title={
-          <>
-            A marketing partner who <span className="text-ops-moss">builds the systems too.</span>
-          </>
-        }
+        note="Services · CRM & Automation"
+        title="A marketing partner who builds the systems too."
+        art={<ListsArt lists={["Shopify", "Phone", "Event app", "Email"]} />}
         actions={
           <>
-            <BookButton />
-            <a href="#builds" className={textLink}>
+            <Book />
+            <a href="#builds" className="desk-link">
               See what I build
-              <ArrowDown className="size-4" aria-hidden="true" />
             </a>
           </>
         }
@@ -161,46 +141,30 @@ export default function CrmAutomationPage() {
         </p>
       </ServiceHero>
 
-      {/* PROBLEM */}
-      <section aria-labelledby="problem-heading" className="border-t border-ops-line/60 py-16 md:py-24">
-        <div className={container}>
-          <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-6">
-              <Eyebrow>The problem</Eyebrow>
-              <h2 id="problem-heading" className={`mt-4 ${h2Class}`}>
-                The leads are there. The system to follow up on them isn’t.
-              </h2>
-            </div>
-            <p className="text-ops-text lg:col-span-6 lg:pt-9">
-              Most businesses already have more contacts than they use. They’re just spread across tools nobody
-              connected, so past customers go cold and new inquiries wait on whoever has time. A good CRM setup fixes
-              that once, and keeps working after.
-            </p>
-          </div>
-          <div className="mt-14">
-            <NodeLines items={PROBLEMS} />
-          </div>
-        </div>
-      </section>
+      <ProblemSection
+        id="problem-heading"
+        note="The problem"
+        title="The leads are there. The system to follow up on them isn’t."
+        body="Most businesses already have more contacts than they use. They’re just spread across tools nobody connected, so past customers go cold and new inquiries wait on whoever has time. A good CRM setup fixes that once, and keeps working after."
+        lines={PROBLEMS}
+      />
 
       {/* BUILDS */}
-      <section id="builds" aria-labelledby="builds-heading" className={sectionClass}>
-        <div className={container}>
-          <div className="max-w-3xl">
-            <Eyebrow>What I build</Eyebrow>
-            <h2 id="builds-heading" className={`mt-4 ${h2Class}`}>
+      <section id="builds" aria-labelledby="builds-heading" className="desk-section felt">
+        <div className="desk-wrap grid gap-12 lg:grid-cols-12">
+          <div className="self-start lg:sticky lg:top-28 lg:col-span-5">
+            <p className="desk-note">What I build</p>
+            <h2 id="builds-heading" className="mt-3">
               CRM, workflows, and the setup behind them.
             </h2>
           </div>
-          <div className="mt-12 grid gap-5 lg:grid-cols-3 lg:gap-6">
-            {BUILDS.map(({ title, body, items, Icon }) => (
-              <article key={title} className={`${cardClass} flex flex-col p-7 md:p-8`}>
-                <Icon className="h-10 w-[88px]" />
-                <h3 className={`mt-7 ${h3Class}`}>{title}</h3>
-                <p className={`mt-3 ${smallBody}`}>{body}</p>
-                <div className={`mt-6 border-t border-ops-line/60 pt-6 ${smallBody}`}>
-                  <BulletList items={items} />
-                </div>
+          <div className="grid gap-6 lg:col-span-7">
+            {BUILDS.map(({ title, body, items }) => (
+              <article key={title} className="sheet stock">
+                <h3>{title}</h3>
+                <p className="mt-3">{body}</p>
+                <div className="sheet-rule" />
+                <SheetList items={items} />
               </article>
             ))}
           </div>
@@ -208,63 +172,41 @@ export default function CrmAutomationPage() {
       </section>
 
       {/* PROOF */}
-      <section id="results" aria-labelledby="results-heading" className={sectionClass}>
-        <div className={container}>
-          <Eyebrow>A build I’ve done</Eyebrow>
-          <h2 id="results-heading" className={`mt-4 ${h2Class}`}>
+      <section id="results" aria-labelledby="results-heading" className="desk-section">
+        <div className="desk-wrap">
+          <p className="desk-note">A build I’ve done</p>
+          <h2 id="results-heading" className="mt-3">
             One CRM out of four contact lists.
           </h2>
-
-          <article className={`${cardClass} mt-12 overflow-hidden`}>
-            <div className="grid lg:grid-cols-[1fr_340px]">
-              <div className="p-7 md:p-10">
-                <h3 className="font-ops-heading text-[24px] font-extrabold tracking-[-0.02em] text-ops-ink md:text-[28px]">
-                  Simply Jess Agency
-                </h3>
-                <p className="mt-1 text-ops-text/80">An events and creative agency</p>
-                <div className={`mt-7 ${smallBody}`}>
-                  <BulletList
-                    items={[
-                      "Migrated contacts from Shopify, her phone, her event app and email into GoHighLevel",
-                      "3,003 contacts imported, 2,446 opted in to email and ready for win-back campaigns",
-                      "Reactivation, reminder, RSVP and check-in email templates",
-                      "GoHighLevel workflows for event invites and follow-up",
-                      "Content workflow connecting Notion, Dropbox, Make and Publer, with approvals",
-                      "SOPs and setup guides so her team can run it",
-                    ]}
-                  />
-                </div>
-              </div>
-              <div className="ops-dark relative flex flex-col justify-center overflow-hidden bg-gradient-to-br from-ops-forest to-ops-ink px-7 pb-8 pt-16 md:px-10 md:pb-10">
-                <CommunityCircuit glowId="ops-crm-glow" className="absolute left-0 top-6 h-7 w-[220px] opacity-60" />
-                <p className="font-ops-heading text-[52px] font-extrabold leading-none tracking-[-0.02em] text-ops-cream md:text-[60px]">
-                  2,446
-                </p>
-                <p className="mt-3 text-ops-cream/85">past customers opted in and ready to win back</p>
-              </div>
+          <article className="stock mt-12 grid lg:grid-cols-[1fr_340px]">
+            <div className="sheet">
+              <h3>Simply Jess Agency</h3>
+              <p className="desk-note mt-1">An events and creative agency</p>
+              <div className="sheet-rule" />
+              <SheetList
+                items={[
+                  "Migrated contacts from Shopify, her phone, her event app and email into GoHighLevel",
+                  "3,003 contacts imported, 2,446 opted in to email and ready for win-back campaigns",
+                  "Reactivation, reminder, RSVP and check-in email templates",
+                  "GoHighLevel workflows for event invites and follow-up",
+                  "Content workflow connecting Notion, Dropbox, Make and Publer, with approvals",
+                  "SOPs and setup guides so her team can run it",
+                ]}
+              />
+            </div>
+            <div className="sheet-side board ops-dark">
+              <p className="sheet-figure">2,446</p>
+              <p className="mt-3">past customers opted in and ready to win back</p>
             </div>
           </article>
-          <p className="mt-6 text-[15px] text-ops-text">
+          <p className="mt-8">
             Run an agency and want to sell builds like this to your clients?{" "}
-            <MoreLink href="/services/agency-ops">See Agency Ops</MoreLink>
+            <DeskLink href="/services/agency-ops">See Agency Ops</DeskLink>
           </p>
         </div>
       </section>
 
-      {/* HOW IT WORKS */}
-      <section id="how-it-works" aria-labelledby="how-heading" className={sectionClass}>
-        <div className={container}>
-          <div className="max-w-2xl">
-            <Eyebrow>How it works</Eyebrow>
-            <h2 id="how-heading" className={`mt-4 ${h2Class}`}>
-              Map it, build it, keep it running.
-            </h2>
-          </div>
-          <div className="mt-14 md:mt-16">
-            <Timeline items={STEPS} colsClass="lg:grid-cols-4" />
-          </div>
-        </div>
-      </section>
+      <StepsBoard id="how-heading" title="Map it, build it, keep it running." steps={STEPS} />
 
       <FitSection
         forText="Owners running one or several brands who have contacts and leads spread across tools, are paying for a CRM they barely use, or want one person who can advise on the marketing and build the system behind it."
@@ -273,10 +215,10 @@ export default function CrmAutomationPage() {
 
       <FaqSection faqs={FAQS} />
 
-      <FinalCta
+      <CloseCard
         title="Show me where your leads are slipping."
         body="Book a 20-minute call. Walk me through your tools and follow-up, and I’ll tell you what I’d fix first. If it’s not a fit, I’ll say so."
       />
-    </OpsPage>
+    </DeskPage>
   );
 }
