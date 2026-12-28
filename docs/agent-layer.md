@@ -12,7 +12,7 @@ Lets AI agents read what TY Growth does, check fit-call times, book a call, or s
 | `app/api/agent/book` | POST: books the fit call through Cal.com |
 | `app/api/agent/inquiry` | POST: lead capture, emails Jack and/or hits a webhook |
 | `app/api/agent/booking-link` | GET: booking page the human confirms (for GET-only agents) |
-| `components/agent/AgentSection.tsx` | Visible "For AI assistants and agents" section in the home page HTML |
+| `components/agent/AgentSection.tsx` | "For AI assistants and agents" section in the home and /agent-ready HTML. Hidden from people with the `hidden` attribute, same HTML for every visitor and crawler |
 | `components/agent/AgentTools.tsx` | WebMCP tools for browser agents (ChatGPT desktop browser, Chrome origin trial) |
 | `components/agent/AgentJsonLd.tsx` | schema.org JSON-LD with ReserveAction |
 | `app/llms.txt`, `app/openapi.json`, `app/.well-known/api-catalog` | Discovery files |

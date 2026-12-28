@@ -141,13 +141,11 @@
 /* Close: one card on the desk */
 .close-card { max-width: 820px; margin-inline: auto; padding: clamp(32px, 6vw, 72px) clamp(24px, 5vw, 64px); text-align: center; }
 
-/* Quiet the shared header, footer and agent section on this page */
+/* Quiet the shared header and footer on these pages */
 .desk header { background: var(--color-paper); }
 .desk header a[class*="rounded-full"] { border-radius: var(--radius-stock); }
 .desk header a[class*="rounded-full"]:hover { box-shadow: var(--cast-stock); }
 .desk .uppercase { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--color-muted); }
-.desk #for-ai-agents { background: var(--color-paper); border-top: 0; }
-.desk #for-ai-agents h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.015em; color: var(--color-ink); }
 @media (max-width: 359px) {
   .desk header > div { padding-inline: 12px; }
   .desk header a[class*="whitespace-nowrap"] { padding-inline: 8px; font-size: 12px; }
