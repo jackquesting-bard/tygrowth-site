@@ -30,9 +30,10 @@ import { textLink } from "@/components/home/shared";
    ===================================================================== */
 
 export const metadata: Metadata = {
-  title: { absolute: "CRM & Automation | GoHighLevel Builds and Marketing Workflows | TY Growth" },
+  title: { absolute: "GoHighLevel and CRM Automation | TY Growth" },
   description:
-    "A marketing partner who also builds the systems: GoHighLevel and CRM setup, contact migrations, lead follow-up workflows, win-back campaigns and the technical setup behind your marketing.",
+    "GoHighLevel and CRM setup, contact migrations, lead follow-up workflows and win-back campaigns, from a marketing partner who builds the systems too.",
+  alternates: { canonical: "https://tygrowth.com/services/crm-automation" },
   icons: { icon: "/icons/sprout.svg" },
 };
 

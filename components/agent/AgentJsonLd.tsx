@@ -2,6 +2,7 @@
 // read structured data reliably; the ReserveAction and CommunicateAction point
 // at the agent endpoints (same pattern Cal.com uses on its booking pages).
 import { business, SITE_URL } from "@/lib/agent/config";
+import { LINKEDIN_URL } from "@/components/home/shared";
 
 export default function AgentJsonLd() {
   const data = {
@@ -12,6 +13,7 @@ export default function AgentJsonLd() {
     email: business.email,
     description: business.oneLiner,
     founder: { "@type": "Person", name: business.owner },
+    sameAs: [LINKEDIN_URL],
     areaServed: "US",
     address: { "@type": "PostalAddress", addressLocality: "Celebration", addressRegion: "FL", addressCountry: "US" },
     hasOfferCatalog: {

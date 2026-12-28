@@ -30,9 +30,10 @@ import { textLink } from "@/components/home/shared";
    ===================================================================== */
 
 export const metadata: Metadata = {
-  title: { absolute: "B2B Marketing Partner | Outsourced Marketing for Firms Without a Marketing Person | TY Growth" },
+  title: { absolute: "Outsourced Marketing for B2B Firms | TY Growth" },
   description:
-    "A marketing partner for founder-led B2B firms: find your best-fit clients, keep you in front of them, and build the decks, one-pagers and referral relationships that close work.",
+    "Outsourced marketing for founder-led B2B firms: find your best-fit clients, stay in front of them, and build the decks and one-pagers that close.",
+  alternates: { canonical: "https://tygrowth.com/services/b2b-marketing-partner" },
   icons: { icon: "/icons/sprout.svg" },
 };
 
