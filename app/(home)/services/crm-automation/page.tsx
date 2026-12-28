@@ -13,6 +13,7 @@ import {
   type Step,
 } from "@/components/home/desk/blocks";
 import { ListsArt } from "@/components/home/desk/ServiceArt";
+import { pageMeta } from "@/lib/seo";
 
 /* =====================================================================
    Services: CRM & Automation. The marketing partner offer with a
@@ -20,13 +21,14 @@ import { ListsArt } from "@/components/home/desk/ServiceArt";
    Proof is the Simply Jess build. Only list work that's actually done.
    ===================================================================== */
 
-export const metadata: Metadata = {
-  title: { absolute: "GoHighLevel and CRM Automation | TY Growth" },
+export const metadata: Metadata = pageMeta({
+  title: "GoHighLevel and CRM Automation | TY Growth",
   description:
     "GoHighLevel and CRM setup, contact migrations, lead follow-up workflows and win-back campaigns, from a marketing partner who builds the systems too.",
-  alternates: { canonical: "https://tygrowth.com/services/crm-automation" },
-  icons: { icon: "/icons/sprout.svg" },
-};
+  path: "/services/crm-automation",
+  image: "crm-automation.jpg",
+  imageAlt: "TYGrowth.com: A marketing partner who builds the systems too.",
+});
 
 const PROBLEMS = [
   "Contacts live in your phone, your inbox, a spreadsheet and an old app.",

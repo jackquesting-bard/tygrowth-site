@@ -14,19 +14,21 @@ import {
   type Step,
 } from "@/components/home/desk/blocks";
 import { PlanArt } from "@/components/home/desk/ServiceArt";
+import { pageMeta } from "@/lib/seo";
 
 /* =====================================================================
    Services: B2B Marketing Partner. The main offer.
    Add case studies here once client work has results to show.
    ===================================================================== */
 
-export const metadata: Metadata = {
-  title: { absolute: "Outsourced Marketing for B2B Firms | TY Growth" },
+export const metadata: Metadata = pageMeta({
+  title: "Outsourced Marketing for B2B Firms | TY Growth",
   description:
     "Outsourced marketing for founder-led B2B firms: find your best-fit clients, stay in front of them, and build the decks and one-pagers that close.",
-  alternates: { canonical: "https://tygrowth.com/services/b2b-marketing-partner" },
-  icons: { icon: "/icons/sprout.svg" },
-};
+  path: "/services/b2b-marketing-partner",
+  image: "b2b-marketing-partner.jpg",
+  imageAlt: "TYGrowth.com: Your outsourced marketing lead, for firms without one.",
+});
 
 const SIGNS = [
   "Most new work comes from referrals, and you’ve never had a plan for when they slow down.",

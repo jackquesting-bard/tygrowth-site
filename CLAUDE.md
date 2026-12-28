@@ -6,9 +6,9 @@ Next.js 15 (App Router), React 19, Tailwind CSS v4, TypeScript. Package manager:
 - Home page: `app/(home)/page.tsx`. Service pages: `app/(home)/services/*` and `app/(home)/agent-ready`.
 - Their look is version B, "stationery on a desk": shared pieces in `components/home/desk/blocks.tsx`, styles and tokens in `components/home/desk/desk.css` (scoped to `.desk`), hero drawings in `ServiceArt.tsx` and `HeroStationery.tsx`. Build new pages from these.
 - Client logos: add the file to `public/logos/brands/` (one color, transparent, #0b2b23), then an entry in `BRANDS` in `components/home/blocks.tsx`.
-- SEO: each page sets its own title, description and canonical. Add new pages to `app/sitemap.ts`.
+- SEO: each page sets its title, description, canonical and link preview through `pageMeta` in `lib/seo.ts`. Preview images are 1200 x 630 in `public/og/`. Add new pages to `app/sitemap.ts`.
 - Agent layer: `lib/agent/`, `app/api/agent/`, `components/agent/`, documented in `docs/agent-layer.md`.
-- `HomeHeader`, `HomeFooter` and `motifs.tsx` are shared with `/holiday` too.
+- `HomeHeader`, `HomeFooter` and `motifs.tsx` are also used by `/work` and `/holiday`, which redirect to the home page for now.
 
 ## Rules
 

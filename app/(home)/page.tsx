@@ -8,6 +8,7 @@ import { BRANDS, MoreLink } from "@/components/home/blocks";
 import { Book, CloseCard, DeskPage, FaqSection, Letter, Logos } from "@/components/home/desk/blocks";
 import { HeroStationery } from "@/components/home/desk/HeroStationery";
 import { SERVICES } from "@/components/home/shared";
+import { pageMeta } from "@/lib/seo";
 
 /* =====================================================================
    HOME: Marketing partner for B2B firms without a marketing person.
@@ -18,13 +19,14 @@ import { SERVICES } from "@/components/home/shared";
 const JESS_QUOTE =
   "My problem was always not getting the content. My problem was executing the content and going into social media. So by us doing this and getting into a systematic flow… I mean, game changer.";
 
-export const metadata: Metadata = {
-  title: { absolute: "B2B Marketing Partner for Referral-Led Firms | TY Growth" },
+export const metadata: Metadata = pageMeta({
+  title: "B2B Marketing Partner for Referral-Led Firms | TY Growth",
   description:
     "For founder-led B2B firms that grow on referrals and have nobody on marketing. I bring the plan and do the work. About an hour a week of your time.",
-  alternates: { canonical: "https://tygrowth.com" },
-  icons: { icon: "/icons/sprout.svg" },
-};
+  path: "",
+  image: "home.jpg",
+  imageAlt: "TYGrowth.com: The marketing person your firm doesn’t have yet.",
+});
 
 const PROBLEMS = [
   "New work mostly comes from referrals, so growth stalls when those slow down.",

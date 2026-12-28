@@ -18,11 +18,12 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  // Work and LinkedIn pages are retired for now; send old links to the home page.
-  // The /holiday page stays live (unlinked) so it can be shared directly.
+  // Work, LinkedIn and Holiday pages are retired for now; send old links to the home page.
+  // The holiday page code stays in the repo so the offer can come back next season.
   async redirects() {
     return [
       { source: "/work", destination: "/", permanent: false },
+      { source: "/holiday", destination: "/", permanent: false },
       { source: "/linkedin", destination: "/", permanent: false },
       { source: "/services", destination: "/services/b2b-marketing-partner", permanent: false },
     ]

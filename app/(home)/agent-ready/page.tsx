@@ -4,6 +4,7 @@ import AgentSection from "@/components/agent/AgentSection";
 import { CloseCard, DeskPage, FaqSection, ServiceHero, StepsBoard, type Step } from "@/components/home/desk/blocks";
 import { NotesArt } from "@/components/home/desk/ServiceArt";
 import { EMAIL } from "@/components/home/shared";
+import { pageMeta } from "@/lib/seo";
 
 /* =====================================================================
    Personal agent: business and marketing ops handled by an AI agent
@@ -11,13 +12,14 @@ import { EMAIL } from "@/components/home/shared";
    (Route kept at /agent-ready so existing links still work.)
    ===================================================================== */
 
-export const metadata: Metadata = {
-  title: { absolute: "AI Agent for Business and Marketing Ops | TY Growth" },
+export const metadata: Metadata = pageMeta({
+  title: "AI Agent for Business and Marketing Ops | TY Growth",
   description:
     "An AI agent on the tools you already use, handling the business and marketing ops that eat your week. You approve what goes out.",
-  alternates: { canonical: "https://tygrowth.com/agent-ready" },
-  icons: { icon: "/icons/sprout.svg" },
-};
+  path: "/agent-ready",
+  image: "ai-agents.jpg",
+  imageAlt: "TYGrowth.com: Business and marketing ops, handled by your own AI agent.",
+});
 
 const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent("Personal agent")}&body=${encodeURIComponent(
   "Hi Jack,\n\nMy business: \nThe tasks eating my week: \nTools I use (email, CRM, calendar, etc.): \n",

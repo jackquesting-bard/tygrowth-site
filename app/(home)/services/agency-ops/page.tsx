@@ -16,6 +16,7 @@ import {
   type Step,
 } from "@/components/home/desk/blocks";
 import { FilesArt } from "@/components/home/desk/ServiceArt";
+import { pageMeta } from "@/lib/seo";
 
 /* =====================================================================
    Services: Agency Ops. Marketing agencies sell to other businesses too,
@@ -29,13 +30,14 @@ const COMMUNITY_URL = "https://tally.so/r/XxVB6O";
 const JESS_QUOTE =
   "My problem was always not getting the content. My problem was executing the content and going into social media. So by us doing this and getting into a systematic flow… I mean, game changer.";
 
-export const metadata: Metadata = {
-  title: { absolute: "Agency Ops: Back Office for Marketing Agencies | TY Growth" },
+export const metadata: Metadata = pageMeta({
+  title: "Agency Ops: Back Office for Marketing Agencies | TY Growth",
   description:
     "I run the back office for small marketing agencies, then build CRM, follow-up and review systems for your clients under your agency's name.",
-  alternates: { canonical: "https://tygrowth.com/services/agency-ops" },
-  icons: { icon: "/icons/sprout.svg" },
-};
+  path: "/services/agency-ops",
+  image: "agency-ops.jpg",
+  imageAlt: "TYGrowth.com: Your agency’s back office, handled.",
+});
 
 const PROBLEMS = [
   "Onboarding lives in your head instead of in a process.",
