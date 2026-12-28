@@ -1,41 +1,17 @@
 import type { Metadata } from "next";
-import { ArrowDown } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { Plus } from "lucide-react";
 import AgentTools from "@/components/agent/AgentTools";
 import AgentJsonLd from "@/components/agent/AgentJsonLd";
 import AgentSection from "@/components/agent/AgentSection";
-import {
-  BRANDS,
-  BookButton,
-  Eyebrow,
-  FaqSection,
-  FinalCta,
-  FitSection,
-  LogoMarquee,
-  MoreLink,
-  NodeLines,
-  OpsPage,
-  PullQuote,
-  Timeline,
-  cardClass,
-  container,
-  h1Class,
-  h2Class,
-  h3Class,
-  sectionClass,
-  smallBody,
-  type TimelineItem,
-} from "@/components/home/blocks";
-import {
-  HeroCircuit,
-  HeroCircuitMobile,
-  IconAgents,
-  IconAutomation,
-  IconOpsSystems,
-  NodeDot,
-  SproutMark,
-  SproutNode,
-} from "@/components/home/motifs";
-import { SERVICES, textLink } from "@/components/home/shared";
+import { BRANDS, MoreLink, NewTab, container, type Brand } from "@/components/home/blocks";
+import { IntroductionCard } from "@/components/home/cards/IntroductionCard";
+import { inter, jakarta } from "@/components/home/fonts";
+import { HomeFooter } from "@/components/home/HomeFooter";
+import { HomeHeader } from "@/components/home/HomeHeader";
+import { BOOKING_URL, SERVICES } from "@/components/home/shared";
+import "./cards.css";
 
 /* =====================================================================
    HOME: Marketing partner for B2B firms without a marketing person.
@@ -64,51 +40,41 @@ const ROLE = [
   {
     title: "Find your best-fit clients",
     body: "Who actually buys from you, why they buy, and what they ask before signing. Pulled from your past wins, sales calls and client stories, so everything else aims at the right people.",
-    node: "ink" as const,
   },
   {
     title: "Stay in front of them",
     body: "LinkedIn for you and your company page, a monthly email to clients and referral partners, and blog posts when they help. Built from your stories and opinions, so you’re the first call when they’re ready.",
-    node: "ring" as const,
   },
   {
     title: "Sales materials that close",
     body: "Company deck, service one-pagers and sales letters, plus partner versions that follow a partner’s brand rules. Leads who’ve seen your site want something to forward.",
-    node: "sage" as const,
   },
   {
     title: "Referral relationships",
     body: "Past clients and referral partners stay warm, and partners get something easy to pass along. We track who sends what, so you know where the work comes from.",
-    node: "lime" as const,
   },
 ];
 
-const SERVICE_ICONS = [IconOpsSystems, IconOpsSystems, IconAutomation, IconAgents];
-
-const STEPS: TimelineItem[] = [
+const STEPS = [
   {
     label: "Weeks 1 to 2",
     title: "Setup",
     body: "An interview, a voice guide, a look at what you already have, and starting numbers for LinkedIn, your website and email.",
-    node: "ink",
   },
   {
     label: "Every week or two",
     title: "Check-in",
     body: "I bring at least five ideas from your industry’s news. You bring what happened that week.",
-    node: "ring",
   },
   {
     label: "In between",
     title: "I build and ship",
     body: "You approve, and posts still go out when you’re traveling or with clients.",
-    node: "sage",
   },
   {
     label: "Every month",
     title: "Review",
     body: "What moved, where the time went, and what we focus on next.",
-    node: "lime",
   },
 ];
 
@@ -153,263 +119,346 @@ const FAQS = [
   },
 ];
 
+/* Add new client logos here (and their files in /public/logos/brands/). */
+const CLIENTS = [
+  BRANDS.closir,
+  BRANDS.lexipol,
+  BRANDS.simplyJess,
+  BRANDS.easternFulfillment,
+  BRANDS.trileader,
+  BRANDS.nomedic,
+  BRANDS.backgammonCash,
+  BRANDS.visualsByJess,
+  BRANDS.specops,
+  BRANDS.successMappers,
+  BRANDS.becks,
+  BRANDS.luzMac,
+];
+
+const FIT = [
+  {
+    title: "For",
+    body: "Owners and partners of B2B service firms (consultancies, accounting and finance firms, software and tech partners, agencies), roughly 5 to 50 people, growing on referrals, with nobody focused on marketing. Especially if you’d rather have someone think alongside you than someone to manage.",
+  },
+  {
+    title: "Not for",
+    body: "Anyone who wants a guaranteed number of leads next month, daily posting for the sake of volume, or the cheapest option available.",
+  },
+];
+
+function Logo({ b }: { b: Brand }) {
+  const name = (
+    <span className="whitespace-nowrap font-ops-heading text-[18px] font-semibold tracking-[-0.01em]">{b.name}</span>
+  );
+  const mark = b.logo ? (
+    <span className="flex items-center gap-3">
+      <Image src={b.logo.src} alt={`${b.name} logo`} width={b.logo.width} height={b.logo.height} className={b.size} />
+      {b.withName && name}
+    </span>
+  ) : (
+    <span role="img" aria-label={`${b.name} logo`}>
+      {name}
+    </span>
+  );
+  if (!b.href) return mark;
+  return (
+    <a href={b.href} target="_blank" rel="noopener noreferrer" className="block rounded-md">
+      {mark}
+      <NewTab />
+    </a>
+  );
+}
+
+function Book({ lime = false }: { lime?: boolean }) {
+  return (
+    <a
+      href={BOOKING_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`cards-btn ${lime ? "cards-btn--lime" : ""}`}
+    >
+      Book a 20-minute call
+      <NewTab />
+    </a>
+  );
+}
+
 export default function HomePage() {
   return (
-    <OpsPage
-      after={
-        <>
-          {/* Agent layer: structured data, WebMCP tools for browser agents, and a visible section for HTML-reading agents. */}
-          <AgentJsonLd />
-          <AgentTools />
-          <AgentSection />
-        </>
-      }
+    <div
+      className={`theme-ops cards ${jakarta.variable} ${inter.variable} relative min-h-screen font-ops-body text-[17px] leading-[28px] antialiased selection:bg-ops-lime selection:text-ops-ink`}
     >
-      {/* HERO */}
-      <section id="top" aria-labelledby="hero-heading" className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="ops-hero-gradient pointer-events-none absolute inset-y-0 left-0 hidden w-[35%] lg:block"
-        />
-        <div
-          aria-hidden="true"
-          className="ops-corner-glow pointer-events-none absolute -left-10 -top-10 h-[360px] w-[360px] lg:hidden"
-        />
-        <HeroCircuit className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block" />
+      <HomeHeader />
 
-        <div className="relative mx-auto max-w-6xl px-5 pb-6 pt-14 md:px-6 md:pt-20 lg:pb-40 lg:pt-24">
-          <div className="lg:ml-[34%] lg:max-w-[740px]">
-            <div className="flex items-end gap-3">
-              <SproutNode className="-mb-[7px] -ml-5 h-11 w-[38px] shrink-0 lg:hidden" />
-              <Eyebrow>Marketing partner for B2B firms</Eyebrow>
-            </div>
-
-            <div className="relative mt-5 lg:mt-6">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute right-full top-0 mr-3 hidden items-end lg:flex"
-              >
-                <span className="mb-[8px] h-[1.5px] w-[50vw] bg-gradient-to-r from-transparent via-ops-line/60 to-ops-line" />
-                <SproutNode className="h-14 w-12 shrink-0" />
-              </div>
-              <h1 id="hero-heading" className={h1Class}>
-                The marketing person your firm doesn’t have <span className="text-ops-moss">yet.</span>
+      <main>
+        {/* HERO */}
+        <section id="top" aria-labelledby="hero-heading" className="cards-hero">
+          <div className={`${container} cards-hero-grid`}>
+            <div>
+              <p className="cards-label">Marketing partner for B2B firms</p>
+              <h1 id="hero-heading" className="mt-4">
+                The marketing person your firm doesn’t have yet.
               </h1>
+              <p className="mt-6 max-w-[40rem]">
+                For founder-led firms that grow on referrals and have nobody focused on marketing. I work out who you
+                sell to best, keep you in front of them every week, and build the decks and one-pagers your leads and
+                partners actually read. You spend about an hour a week with me, and there’s nobody new to manage.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <Book />
+                <a href="#how-it-works" className="cards-text-link">
+                  See how it works
+                </a>
+              </div>
             </div>
-
-            <p className="mt-6 max-w-[36rem] text-ops-text">
-              For founder-led firms that grow on referrals and have nobody focused on marketing. I work out who you sell
-              to best, keep you in front of them every week, and build the decks and one-pagers your leads and partners
-              actually read. You spend about an hour a week with me, and there’s nobody new to manage.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <BookButton />
-              <a href="#how-it-works" className={textLink}>
-                See how it works
-                <ArrowDown className="size-4" aria-hidden="true" />
-              </a>
-            </div>
+            <IntroductionCard />
           </div>
-        </div>
+        </section>
 
-        <HeroCircuitMobile className="relative block h-[110px] w-full lg:hidden" />
-      </section>
+        {/* BRANDS */}
+        <section id="clients" aria-label="Brands I’ve worked with" className="scroll-mt-20 border-t border-[var(--rule)] py-12">
+          <div className={container}>
+            <h2 className="!text-[15px] !font-medium !leading-5 !tracking-normal !text-[var(--muted)]">
+              Brands I’ve worked with
+            </h2>
+            <ul className="cards-logos mt-8">
+              {CLIENTS.map((b) => (
+                <li key={b.name}>
+                  <Logo b={b} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-      {/* BRANDS */}
-      <section id="clients" aria-label="Brands I’ve worked with" className="scroll-mt-20">
-        <div className={container}>
-          {/* Add new client logos here (and their files in /public/logos/brands/). */}
-          <LogoMarquee
-            heading="Brands I’ve worked with"
-            brands={[
-              BRANDS.closir,
-              BRANDS.lexipol,
-              BRANDS.simplyJess,
-              BRANDS.easternFulfillment,
-              BRANDS.trileader,
-              BRANDS.nomedic,
-              BRANDS.backgammonCash,
-              BRANDS.visualsByJess,
-              BRANDS.specops,
-              BRANDS.successMappers,
-              BRANDS.becks,
-              BRANDS.luzMac,
-            ]}
-          />
-        </div>
-      </section>
+        {/* PROBLEM */}
+        <section aria-labelledby="problem-heading" className="cards-section">
+          <div className={container}>
+            <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-6">
+                <p className="cards-label">The problem</p>
+                <h2 id="problem-heading" className="mt-3">
+                  Referrals built the firm. They don’t tell anyone else you exist.
+                </h2>
+              </div>
+              <p className="lg:col-span-6 lg:pt-9">
+                Most firms like yours win work through relationships, and that works until the referrals slow down. By
+                the time a new lead reaches out, they’ve usually checked your LinkedIn, your website, and whatever deck
+                got forwarded to them. According to 6sense, B2B buyers are nearly 70% of the way through their decision
+                before they talk to anyone.
+              </p>
+            </div>
+            <ul className="mt-12 grid gap-x-12 md:grid-cols-2">
+              {PROBLEMS.map((p) => (
+                <li key={p} className="border-t border-[var(--rule-strong)] py-6 font-medium text-ops-ink">
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-      {/* PROBLEM */}
-      <section aria-labelledby="problem-heading" className="py-16 md:py-24">
-        <div className={container}>
-          <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-6">
-              <Eyebrow>The problem</Eyebrow>
-              <h2 id="problem-heading" className={`mt-4 ${h2Class}`}>
-                Referrals built the firm. They don’t tell anyone else you exist.
+        {/* WHAT I DO */}
+        <section id="what-i-do" aria-labelledby="what-heading" className="cards-section">
+          <div className={container}>
+            <div className="max-w-3xl">
+              <p className="cards-label">What I do</p>
+              <h2 id="what-heading" className="mt-3">
+                Someone who thinks alongside you, so you’re not managing one more person.
               </h2>
+              <p className="mt-6 max-w-2xl">
+                Hiring a marketing coordinator usually means writing the plan and checking the work yourself. I bring
+                the plan, do the work, and tell you honestly what’s working. That buys your time back for the clients.
+              </p>
             </div>
-            <p className="text-ops-text lg:col-span-6 lg:pt-9">
-              Most firms like yours win work through relationships, and that works until the referrals slow down. By the
-              time a new lead reaches out, they’ve usually checked your LinkedIn, your website, and whatever deck got
-              forwarded to them. According to 6sense, B2B buyers are nearly 70% of the way through their decision before
-              they talk to anyone.
-            </p>
-          </div>
-          <div className="mt-14">
-            <NodeLines items={PROBLEMS} />
-          </div>
-        </div>
-      </section>
-
-      {/* WHAT I DO */}
-      <section id="what-i-do" aria-labelledby="what-heading" className={sectionClass}>
-        <div className={container}>
-          <div className="max-w-3xl">
-            <Eyebrow>What I do</Eyebrow>
-            <h2 id="what-heading" className={`mt-4 ${h2Class}`}>
-              Someone who thinks alongside you, so you’re not managing one more person.
-            </h2>
-            <p className="mt-5 max-w-2xl text-ops-text">
-              Hiring a marketing coordinator usually means writing the plan and checking the work yourself. I bring the
-              plan, do the work, and tell you honestly what’s working. That buys your time back for the clients.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-5 md:grid-cols-2 md:gap-6">
-            {ROLE.map((r) => (
-              <article key={r.title} className={`${cardClass} p-7 md:p-9`}>
-                <NodeDot kind={r.node} className={r.node === "lime" ? "ops-pulse" : ""} />
-                <h3 className={`mt-5 ${h3Class}`}>{r.title}</h3>
-                <p className={`mt-3 ${smallBody}`}>{r.body}</p>
-              </article>
-            ))}
-          </div>
-
-          <p className="mt-6 text-[15px] text-ops-text/85">
-            Also handled when you need it: picking an email platform, CRM setup, tracking, and AI where it actually saves
-            time.
-          </p>
-        </div>
-      </section>
-
-      {/* SERVICES */}
-      <section id="services" aria-labelledby="services-heading" className={sectionClass}>
-        <div className={container}>
-          <div className="max-w-3xl">
-            <Eyebrow>Services</Eyebrow>
-            <h2 id="services-heading" className={`mt-4 ${h2Class}`}>
-              One partner, a few specialties.
-            </h2>
-            <p className="mt-5 text-ops-text">
-              Most clients start with the marketing partner role. The others are the same partnership, pointed at a
-              specific problem.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-2 md:gap-6">
-            {SERVICES.map((s, i) => {
-              const Icon = SERVICE_ICONS[i];
-              return (
-                <article key={s.href} className={`${cardClass} flex flex-col p-7 md:p-9`}>
-                  {i === 0 ? <SproutMark className="h-10 w-10" /> : <Icon className="h-10 w-[88px]" />}
-                  <h3 className={`mt-6 ${h3Class}`}>{s.label}</h3>
-                  <p className={`mt-3 flex-1 ${smallBody}`}>{s.blurb}</p>
-                  <div className="mt-6">
-                    <MoreLink href={s.href}>Learn more</MoreLink>
-                  </div>
+            <div className="cards-sheet cards-sheet--2 mt-12">
+              {ROLE.map((r) => (
+                <article key={r.title} className="cards-cell">
+                  <h3>{r.title}</h3>
+                  <p className="mt-2">{r.body}</p>
                 </article>
-              );
-            })}
+              ))}
+            </div>
+            <p className="mt-6 text-[15px] leading-6 text-[var(--muted)]">
+              Also handled when you need it: picking an email platform, CRM setup, tracking, and AI where it actually
+              saves time.
+            </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* HOW IT WORKS */}
-      <section id="how-it-works" aria-labelledby="how-heading" className={sectionClass}>
-        <div className={container}>
-          <div className="max-w-2xl">
-            <Eyebrow>How it works</Eyebrow>
-            <h2 id="how-heading" className={`mt-4 ${h2Class}`}>
+        {/* SERVICES */}
+        <section id="services" aria-labelledby="services-heading" className="cards-section">
+          <div className={container}>
+            <div className="max-w-3xl">
+              <p className="cards-label">Services</p>
+              <h2 id="services-heading" className="mt-3">
+                One partner, a few specialties.
+              </h2>
+              <p className="mt-6">
+                Most clients start with the marketing partner role. The others are the same partnership, pointed at a
+                specific problem.
+              </p>
+            </div>
+            <div className="mt-12 grid gap-4 md:grid-cols-2 md:gap-6">
+              {SERVICES.map((s) => (
+                <article key={s.href} className="cards-service">
+                  <h3>{s.label}</h3>
+                  <p className="mt-2">{s.blurb}</p>
+                  <Link href={s.href} className="cards-text-link">
+                    Learn more
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* HOW IT WORKS */}
+        <section id="how-it-works" aria-labelledby="how-heading" className="cards-section">
+          <div className={container}>
+            <p className="cards-label">How it works</p>
+            <h2 id="how-heading" className="mt-3 max-w-2xl">
               A short setup. Then it runs every week.
             </h2>
+            <ol className="cards-steps mt-12">
+              {STEPS.map((s) => (
+                <li key={s.label} className="cards-step">
+                  <p className="cards-label">{s.label}</p>
+                  <h3 className="mt-1">{s.title}</h3>
+                  <p className="mt-2 text-[16px] leading-6">{s.body}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-          <div className="mt-14 md:mt-16">
-            <Timeline items={STEPS} colsClass="lg:grid-cols-4" />
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* PROOF */}
-      <section id="results" aria-labelledby="results-heading" className={sectionClass}>
-        <div className={container}>
-          <Eyebrow>What clients say</Eyebrow>
-          <h2 id="results-heading" className={`mt-4 ${h2Class}`}>
-            In their words.
-          </h2>
-          <div className="mt-12 grid gap-5 md:grid-cols-[minmax(0,320px)_1fr] lg:gap-6">
-            <figure className={`${cardClass} mx-auto w-full max-w-[340px] overflow-hidden md:max-w-none`}>
-              <video
-                className="aspect-[9/16] w-full bg-ops-ink object-cover"
-                src="/videos/mike-closir-testimonial.mp4"
-                poster="/images/mike-closir-poster.jpg"
-                controls
-                preload="none"
-                playsInline
-              >
-                Your browser does not support the video tag.
-              </video>
-              <figcaption className="p-6">
-                <p className="font-semibold text-ops-ink">Mike Chojnacki</p>
-                <p className="text-[15px] text-ops-text/80">CEO and co-founder, Closir</p>
-              </figcaption>
-            </figure>
-            <div className="flex flex-col gap-5 lg:gap-6">
-              <article className={`${cardClass} p-7 md:p-9`}>
-                <Eyebrow>Closir · Investor relations software</Eyebrow>
-                <p className={`mt-4 ${smallBody}`}>
-                  Mike had the expertise and the client interviews, and no time to turn them into posts. I built a
-                  LinkedIn content system around his own words: five content pillars, a 16-post calendar with hooks and
-                  calls to action, and a post-level tracker so we could see what landed.
-                </p>
-              </article>
-              <PullQuote quote={JESS_QUOTE} name="Jess Marquez" detail="Simply Jess Agency" />
+        {/* PROOF */}
+        <section id="results" aria-labelledby="results-heading" className="cards-section">
+          <div className={container}>
+            <p className="cards-label">What clients say</p>
+            <h2 id="results-heading" className="mt-3">
+              In their words.
+            </h2>
+            <div className="mt-12 grid gap-8 md:grid-cols-[minmax(0,320px)_1fr] md:gap-12">
+              <figure className="mx-auto w-full max-w-[340px]">
+                <video
+                  className="aspect-[9/16] w-full rounded-[10px] bg-ops-ink object-cover"
+                  src="/videos/mike-closir-testimonial.mp4"
+                  poster="/images/mike-closir-poster.jpg"
+                  controls
+                  preload="none"
+                  playsInline
+                >
+                  Your browser does not support the video tag.
+                </video>
+                <figcaption className="mt-4">
+                  <p className="font-semibold text-ops-ink">Mike Chojnacki</p>
+                  <p className="text-[15px] leading-6 text-[var(--muted)]">CEO and co-founder, Closir</p>
+                </figcaption>
+              </figure>
+              <div className="flex flex-col gap-10">
+                <article className="border-t border-[var(--rule-strong)] pt-6">
+                  <p className="cards-label">Closir · Investor relations software</p>
+                  <p className="mt-3 max-w-[40rem]">
+                    Mike had the expertise and the client interviews, and no time to turn them into posts. I built a
+                    LinkedIn content system around his own words: five content pillars, a 16-post calendar with hooks
+                    and calls to action, and a post-level tracker so we could see what landed.
+                  </p>
+                </article>
+                <figure className="cards-sheet p-6 md:p-10">
+                  <blockquote className="cards-quote">
+                    <p>{JESS_QUOTE}</p>
+                  </blockquote>
+                  <figcaption className="mt-6 border-t border-[var(--rule)] pt-5 text-[16px]">
+                    <span className="font-semibold text-ops-ink">Jess Marquez</span>, Simply Jess Agency
+                  </figcaption>
+                </figure>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* STANDARDS */}
-      <section aria-labelledby="standards-heading" className={sectionClass}>
-        <div className={`${container} grid gap-10 lg:grid-cols-12 lg:gap-12`}>
-          <div className="lg:col-span-5">
-            <Eyebrow>How I work</Eyebrow>
-            <h2 id="standards-heading" className={`mt-4 ${h2Class}`}>
-              A few rules I hold myself to.
-            </h2>
+        {/* STANDARDS */}
+        <section aria-labelledby="standards-heading" className="cards-section">
+          <div className={`${container} grid gap-10 lg:grid-cols-12 lg:gap-12`}>
+            <div className="lg:col-span-5">
+              <p className="cards-label">How I work</p>
+              <h2 id="standards-heading" className="mt-3">
+                A few rules I hold myself to.
+              </h2>
+            </div>
+            <ul className="cards-rows lg:col-span-7">
+              {STANDARDS.map((s) => (
+                <li key={s} className="py-5 font-medium text-ops-ink">
+                  {s}
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="grid gap-6 lg:col-span-7">
-            {STANDARDS.map((s, i) => (
-              <li key={i} className="flex gap-4 border-b border-ops-line/60 pb-6 last:border-b-0">
-                <NodeDot kind={i === STANDARDS.length - 1 ? "lime" : "sage"} className="mt-[9px] shrink-0" />
-                <p className="font-medium text-ops-ink">{s}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+        </section>
 
-      <FitSection
-        forText="Owners and partners of B2B service firms (consultancies, accounting and finance firms, software and tech partners, agencies), roughly 5 to 50 people, growing on referrals, with nobody focused on marketing. Especially if you’d rather have someone think alongside you than someone to manage."
-        notForText="Anyone who wants a guaranteed number of leads next month, daily posting for the sake of volume, or the cheapest option available."
-      />
+        {/* FIT */}
+        <section aria-labelledby="fit-heading" className="cards-section">
+          <div className={container}>
+            <p className="cards-label">Fit</p>
+            <h2 id="fit-heading" className="mt-3">
+              Who it’s for
+            </h2>
+            <div className="cards-sheet cards-sheet--2 mt-10">
+              {FIT.map((f) => (
+                <div key={f.title} className="cards-cell">
+                  <h3>{f.title}</h3>
+                  <p className="mt-2">{f.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      <FaqSection faqs={FAQS} />
+        {/* FAQ */}
+        <section id="faq" aria-labelledby="faq-heading" className="cards-section">
+          <div className={`${container} grid gap-10 lg:grid-cols-12 lg:gap-12`}>
+            <div className="lg:col-span-4">
+              <p className="cards-label">FAQ</p>
+              <h2 id="faq-heading" className="mt-3">
+                Common questions
+              </h2>
+            </div>
+            <div className="cards-rows lg:col-span-8">
+              {FAQS.map(({ q, a }) => (
+                <details key={q} className="group">
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 font-semibold text-ops-ink [&::-webkit-details-marker]:hidden">
+                    {q}
+                    <Plus
+                      className="size-5 shrink-0 transition-transform duration-150 group-open:rotate-45"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <div className="pb-6 pr-11">{a}</div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      <FinalCta
-        title="See what a marketing partner would do first."
-        body="Book a 20-minute call. I’ll tell you what I’d focus on in month one, and if it’s not a fit, I’ll say so."
-      />
-    </OpsPage>
+        {/* CLOSE */}
+        <section aria-labelledby="cta-heading" className="cards-close ops-dark">
+          <div className="mx-auto max-w-3xl px-5 md:px-6">
+            <h2 id="cta-heading">See what a marketing partner would do first.</h2>
+            <p className="mx-auto mb-8 mt-5 max-w-xl">
+              Book a 20-minute call. I’ll tell you what I’d focus on in month one, and if it’s not a fit, I’ll say so.
+            </p>
+            <Book lime />
+          </div>
+        </section>
+      </main>
+
+      {/* Agent layer: structured data, WebMCP tools for browser agents, and a visible section for HTML-reading agents. */}
+      <AgentJsonLd />
+      <AgentTools />
+      <AgentSection />
+      <HomeFooter />
+    </div>
   );
 }
