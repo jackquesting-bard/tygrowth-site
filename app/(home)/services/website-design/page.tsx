@@ -14,6 +14,7 @@ import {
   type Step,
 } from "@/components/home/desk/blocks";
 import { SitesArt } from "@/components/home/desk/ServiceArt";
+import { EMAIL } from "@/components/home/shared";
 import { SITE_URL, business, usd, websitePricing } from "@/lib/agent/config";
 import { pageMeta } from "@/lib/seo";
 
@@ -46,6 +47,18 @@ const OPTIONS = [
   { src: "/images/site-options/cards.jpg", alt: "Design two: a flat page with plain introduction cards", label: "Design two", note: "Flat, with introduction cards." },
   { src: "/images/site-options/night.jpg", alt: "Design three: a dark page with a fine line drawing", label: "Design three", note: "Dark, with one line drawing." },
 ];
+
+/* Sample designs for made-up businesses. Keep the "made up" line on the page. */
+const SAMPLES = [
+  { file: "cpa", label: "Accounting firm", alt: "Sample accounting site: a calendar of tax due dates on ledger paper" },
+  { file: "truck", label: "Truck repair", alt: "Sample road service site: a truck on a dark road against bright orange" },
+  { file: "clean", label: "Commercial cleaning", alt: "Sample cleaning site: an office building at night with lit windows" },
+  { file: "bake", label: "Bakery", alt: "Sample bakery site: a round loaf on a red page with large type" },
+  { file: "law", label: "Law firm", alt: "Sample law firm site: stone arches beside a large serif headline" },
+  { file: "plan", label: "Financial planner", alt: "Sample financial planning site: a low sun over layers of water" },
+];
+
+const SAMPLES_MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent("Send me the website samples")}`;
 
 const STEPS: Step[] = [
   {
@@ -238,6 +251,39 @@ export default function WebsiteDesignPage() {
               </figure>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="samples" aria-labelledby="samples-heading" className="desk-section">
+        <div className="desk-wrap">
+          <p className="desk-note">Sample designs</p>
+          <h2 id="samples-heading" className="mt-3 max-w-[22ch]">
+            Six more looks, for six kinds of business.
+          </h2>
+          <p className="mt-5 max-w-[42rem]">
+            These businesses are made up, so you can judge the look. Yours would be built around your own words, photos
+            and customers.
+          </p>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {SAMPLES.map((d) => (
+              <figure key={d.file} className="option-print stock">
+                <Image
+                  src={`/images/site-samples/${d.file}.jpg`}
+                  alt={d.alt}
+                  width={1200}
+                  height={750}
+                  sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
+                />
+                <figcaption className="font-semibold text-[var(--color-ink)]">{d.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-10">
+            Want to see them full size?{" "}
+            <a href={SAMPLES_MAILTO} className="desk-link">
+              Email me for the samples
+            </a>
+          </p>
         </div>
       </section>
 
