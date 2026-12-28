@@ -1,9 +1,10 @@
-import { Hanken_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 
-/* One family for the whole page. Heading and body both read these two variables. */
-export const hanken = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+/* Hanken Grotesk (SIL Open Font License 1.1), latin subset, bundled so the build never
+   waits on Google Fonts. Heading and body both read this one family. */
+export const hanken = localFont({
+  src: "./HankenGrotesk-latin.woff2",
+  weight: "400 600",
   variable: "--font-desk",
   display: "swap",
 });
