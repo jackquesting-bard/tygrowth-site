@@ -40,9 +40,10 @@ const JESS_QUOTE =
   "My problem was always not getting the content. My problem was executing the content and going into social media. So by us doing this and getting into a systematic flow… I mean, game changer.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Agency Ops | Back-Office Partner for Marketing Agencies | TY Growth" },
+  title: { absolute: "Agency Ops: Back Office for Marketing Agencies | TY Growth" },
   description:
-    "I run the back office for small marketing and social media agencies, then build CRM, follow-up, and review systems for your clients under your agency's name.",
+    "I run the back office for small marketing agencies, then build CRM, follow-up and review systems for your clients under your agency's name.",
+  alternates: { canonical: "https://tygrowth.com/services/agency-ops" },
   icons: { icon: "/icons/sprout.svg" },
 };
 

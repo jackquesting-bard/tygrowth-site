@@ -24,9 +24,10 @@ const JESS_QUOTE =
   "My problem was always not getting the content. My problem was executing the content and going into social media. So by us doing this and getting into a systematic flow… I mean, game changer.";
 
 export const metadata: Metadata = {
-  title: { absolute: "TY Growth | Marketing Partner for B2B Firms Without a Marketing Person" },
+  title: { absolute: "B2B Marketing Partner for Referral-Led Firms | TY Growth" },
   description:
-    "A marketing partner for founder-led B2B firms that grow on referrals. I find your best-fit clients, keep you in front of them, and build the sales materials that close. About an hour a week of your time.",
+    "For founder-led B2B firms that grow on referrals and have nobody on marketing. I bring the plan and do the work. About an hour a week of your time.",
+  alternates: { canonical: "https://tygrowth.com" },
   icons: { icon: "/icons/sprout.svg" },
 };
 

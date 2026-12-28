@@ -16,9 +16,10 @@ import AgentSection from "@/components/agent/AgentSection";
    ===================================================================== */
 
 export const metadata: Metadata = {
-  title: { absolute: "Your Own Personal AI Agent for Business and Marketing Ops | TY Growth" },
+  title: { absolute: "AI Agent for Business and Marketing Ops | TY Growth" },
   description:
-    "An AI agent set up on the tools you already use, handling the business and marketing ops that eat your week. You approve what goes out. Email Jack for details.",
+    "An AI agent on the tools you already use, handling the business and marketing ops that eat your week. You approve what goes out.",
+  alternates: { canonical: "https://tygrowth.com/agent-ready" },
   icons: { icon: "/icons/sprout.svg" },
 };
 
